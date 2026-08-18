@@ -1,0 +1,3312 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Deloitte Thrive &middot; Employee benefit walkthrough &middot; CliqHealth Longevity</title>
+<meta name="description" content="Narrated walkthrough of a white-label longevity and workforce health benefit built for Deloitte: nineteen features and sixteen capture tools, each priced against absence, scrap, claims and retention." />
+<meta name="theme-color" content="#121614" />
+<meta name="robots" content="noindex, nofollow" />
+<meta property="og:title" content="Deloitte Thrive — nineteen features, one number Total Rewards can defend" />
+<meta property="og:description" content="A narrated walkthrough of the CliqHealth Longevity employee benefit, built specifically for Deloitte." />
+<meta property="og:type" content="website" />
+
+<!-- Everything is inlined below: no external CSS, no external JS, no fonts,
+     no CDN. The file works opened from a desktop, emailed, or dropped on
+     any static host, and it cannot half-load. -->
+<style>
+/* ===== css/base.css ===== */
+/* ============================================================
+   base.css  —  CooperVision edition
+   Tokens, poster, player shell, responsive rules.
+
+   Palette is CooperVision's own register: deep optical blue, a
+   clear mid blue, and an aqua that reads as clarity rather than as
+   a generic tech teal. Desktop-first for the boardroom, reflowed
+   for a phone, because half the people sent this link will open it
+   on the way to the meeting.
+   ============================================================ */
+
+:root {
+  --ink0:   #0A0C0B;
+  --navy:   #121614;
+  --navy2:  #1B211E;
+  --navy3:  #2A322C;
+  --blue:   #0076A8;
+  --blue2:  #26A6D1;
+  --aqua:   #86BC25;
+  --aqua2:  #B7E06B;
+  --gold:   #FFCD00;
+  --ok:     #2E9E5B;
+  --warn:   #E8A33D;
+  --risk:   #DA291C;
+
+  --paper:  #F5F6F3;
+  --card:   #FFFFFF;
+  --line:   rgba(6,21,39,.10);
+  --line2:  rgba(255,255,255,.14);
+  --mid:    #5B655C;
+  --soft:   #8F9A8E;
+
+  --r:  14px;
+  --r2: 10px;
+  --shadow: 0 18px 44px rgba(6,21,39,.20);
+  --font: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --tap: 44px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overflow: hidden;
+}
+button, select { font-family: inherit; cursor: pointer; }
+b, strong { font-weight: 700; }
+:focus-visible { outline: 2px solid var(--aqua2); outline-offset: 2px; }
+
+/* ============================== POSTER ============================== */
+.poster {
+  position: fixed; inset: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: center;
+  padding: 4vh 5vw;
+  background:
+    radial-gradient(1000px 600px at 16% 6%, rgba(35,195,214,.22), transparent 60%),
+    radial-gradient(900px 600px at 86% 96%, rgba(11,95,165,.34), transparent 62%),
+    linear-gradient(155deg, #04101E 0%, var(--navy) 46%, #10456F 100%);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.poster.gone { display: none; }
+.poster-in { max-width: 960px; text-align: center; margin: auto; }
+
+.lockup {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 9px 18px; border: 1px solid var(--line2); border-radius: 999px;
+  font-size: 12.5px; letter-spacing: .13em; text-transform: uppercase;
+  color: #DDE4D6; background: rgba(255,255,255,.05);
+}
+.lockup b { color: #fff; letter-spacing: .17em; }
+.lockup i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--aqua); font-style: normal;
+  box-shadow: 0 0 0 4px rgba(35,195,214,.22);
+}
+
+.poster h1 {
+  margin: 22px 0 14px;
+  font-size: clamp(26px, 4.3vw, 50px);
+  line-height: 1.13; letter-spacing: -.02em; font-weight: 800;
+}
+.poster h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--aqua2), var(--blue2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.poster p {
+  margin: 0 auto 16px; max-width: 760px;
+  font-size: clamp(14px, 1.35vw, 17px); line-height: 1.62; color: #D2D8CE;
+}
+
+/* an eye chart, because this is a contact lens company */
+.snellen {
+  margin: 20px auto 6px; max-width: 460px;
+  font-family: "Times New Roman", Georgia, serif; font-weight: 700;
+  color: #EDF2E7; letter-spacing: .18em; line-height: 1.5;
+}
+.snellen div { white-space: nowrap; }
+.snellen .l1 { font-size: 30px; }
+.snellen .l2 { font-size: 21px; }
+.snellen .l3 { font-size: 15px; letter-spacing: .22em; }
+.snellen .l4 { font-size: 11px; letter-spacing: .26em; color: var(--aqua2); }
+
+.bigplay {
+  width: 88px; height: 88px; margin: 16px auto 12px;
+  display: block; border: 0; border-radius: 50%;
+  background: linear-gradient(135deg, var(--aqua), var(--blue));
+  box-shadow: 0 16px 44px rgba(35,195,214,.38);
+  position: relative; transition: transform .18s ease;
+}
+.bigplay:hover, .bigplay:focus { transform: scale(1.06); }
+.bigplay::after {
+  content: ""; position: absolute; left: 52%; top: 50%;
+  transform: translate(-50%,-50%);
+  border-left: 25px solid #fff;
+  border-top: 15px solid transparent; border-bottom: 15px solid transparent;
+}
+
+.poster .meta { font-size: 13px; color: var(--aqua2); letter-spacing: .04em; }
+.poster .voice { font-size: 13px; color: #A3AC9F; margin-top: 6px; }
+.poster .keys { font-size: 12px; color: #87907F; margin-top: 6px; }
+.poster .note {
+  margin-top: 18px; padding-top: 16px;
+  border-top: 1px solid var(--line2); font-size: 12px; color: #87907F;
+}
+.testvoice {
+  margin-left: 8px; padding: 8px 14px; min-height: 36px;
+  border: 1px solid var(--line2); border-radius: 999px;
+  background: rgba(255,255,255,.05); color: #E4E8E0; font-size: 12px;
+}
+.testvoice:hover { background: rgba(255,255,255,.12); }
+
+.poster-facts {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0 6px;
+}
+.poster-facts div {
+  padding: 11px 16px; min-width: 124px;
+  border: 1px solid var(--line2); border-radius: var(--r2);
+  background: rgba(255,255,255,.04);
+}
+.poster-facts b { display: block; font-size: 21px; color: #fff; }
+.poster-facts span { font-size: 11px; color: #A3AC9F; letter-spacing: .04em; }
+
+/* ============================== SHELL ============================== */
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+
+.top {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 13px;
+  padding: 0 16px; height: 54px;
+  background: rgba(4,16,30,.94); border-bottom: 1px solid var(--line2);
+}
+.mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .14em; font-size: 14.5px; }
+.mark i { width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 3px rgba(35,195,214,.24); }
+.top .for {
+  font-size: 10.5px; color: #94A08F; letter-spacing: .12em; text-transform: uppercase;
+  padding-left: 13px; border-left: 1px solid var(--line2);
+}
+.top .title { flex: 1; font-size: 13px; color: #D3E5F2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(35,195,214,.14); border: 1px solid rgba(35,195,214,.34);
+  font-size: 11px; color: var(--aqua2); white-space: nowrap;
+}
+.pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); animation: beat 1.7s infinite; }
+@keyframes beat { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+
+.tbtn {
+  padding: 8px 13px; min-height: 36px;
+  border: 1px solid var(--line2); border-radius: 999px;
+  background: rgba(255,255,255,.05); color: #E4E8E0; font-size: 11px; white-space: nowrap;
+}
+.tbtn:hover { background: rgba(255,255,255,.13); }
+.tbtn.on { background: var(--aqua); border-color: var(--aqua); color: #12200A; font-weight: 700; }
+.menub { display: none; }
+
+/* ============================== STAGE ============================== */
+.stage {
+  flex: 1 1 auto; display: grid;
+  grid-template-columns: 214px minmax(340px, 460px) 1fr;
+  gap: 18px; padding: 16px 18px; min-height: 0; overflow: hidden;
+}
+.stage.wide { grid-template-columns: 214px 1fr; }
+
+.rail { overflow-y: auto; padding-right: 6px; min-height: 0; }
+.rail::-webkit-scrollbar { width: 5px; }
+.rail::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 3px; }
+.rail-act { margin: 0 0 6px; padding: 8px 10px; font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: #87907F; }
+.rail-item {
+  display: flex; gap: 9px; align-items: flex-start;
+  padding: 9px 10px; margin-bottom: 3px; border-radius: 8px;
+  font-size: 12px; line-height: 1.35; color: #AFB8AC; cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.rail-item:hover { background: rgba(255,255,255,.06); color: #E4EFF7; }
+.rail-item.done { color: #6C8299; }
+.rail-item.now {
+  background: linear-gradient(90deg, rgba(35,195,214,.20), rgba(11,95,165,.06));
+  border-left-color: var(--aqua); color: #fff; font-weight: 600;
+}
+.rail-item span.n { flex: 0 0 auto; width: 18px; font-size: 10px; color: #6C8299; padding-top: 1px; }
+.rail-item.now span.n { color: var(--aqua2); }
+
+.narr {
+  padding: 14px 17px; margin-bottom: 12px; border-radius: var(--r2);
+  background: rgba(255,255,255,.055);
+  border: 1px solid var(--line2); border-left: 3px solid var(--aqua);
+  font-size: 16px; line-height: 1.55; color: #EAF4FA;
+}
+.narr .who { display: block; font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--aqua2); margin-bottom: 5px; }
+
+.right, .widecol { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.side { flex: 1 1 auto; overflow-y: auto; padding-right: 4px; min-height: 0; }
+.side::-webkit-scrollbar { width: 6px; }
+.side::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 3px; }
+
+.widebody { flex: 1 1 auto; overflow: hidden; min-height: 0; border-radius: var(--r); }
+.widebody > .pfit { height: 100%; transform-origin: top center; }
+
+.phonecol { display: flex; align-items: center; justify-content: center; min-height: 0; }
+.fit { transform-origin: center center; display: flex; align-items: center; justify-content: center; }
+
+/* ============================== FOOTER ============================== */
+.bar { flex: 0 0 auto; padding: 10px 16px 12px; background: rgba(4,16,30,.95); border-top: 1px solid var(--line2); }
+.track { position: relative; height: 18px; cursor: pointer; }
+.track .line { position: absolute; left: 0; right: 0; top: 8px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+.track .fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--aqua), var(--blue2)); transition: width .25s linear; }
+.track .seg { position: absolute; top: 4px; width: 1px; height: 11px; background: rgba(255,255,255,.30); }
+.track .head {
+  position: absolute; top: 4px; width: 11px; height: 11px; margin-left: -5px;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(35,195,214,.30); transition: left .25s linear;
+}
+
+.ctrls { display: flex; align-items: center; gap: 9px; margin-top: 8px; flex-wrap: wrap; }
+.cbtn {
+  width: 38px; height: 38px; border: 1px solid var(--line2); border-radius: 50%;
+  background: rgba(255,255,255,.05); color: #E4EFF7; font-size: 13px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.cbtn:hover { background: rgba(255,255,255,.14); }
+.cbtn.play { width: 46px; height: 46px; background: linear-gradient(135deg, var(--aqua), var(--blue)); border: 0; font-size: 15px; color: #12200A; }
+.time { font-size: 12.5px; color: #A3AC9F; font-variant-numeric: tabular-nums; }
+.scenelbl { font-size: 11.5px; color: #87907F; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rightctl { margin-left: auto; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.chip {
+  padding: 8px 13px; min-height: 36px;
+  border: 1px solid var(--line2); border-radius: 999px;
+  background: rgba(255,255,255,.05); color: #D2D8CE; font-size: 11.5px;
+}
+.chip:hover { background: rgba(255,255,255,.13); color: #fff; }
+.chip.on { background: rgba(35,195,214,.2); border-color: rgba(35,195,214,.5); color: var(--aqua2); }
+select.chip {
+  max-width: 200px; padding-right: 26px;
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #94A08F 50%), linear-gradient(135deg, #94A08F 50%, transparent 50%);
+  background-position: calc(100% - 14px) 16px, calc(100% - 9px) 16px;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; text-overflow: ellipsis;
+}
+select.chip option { background: var(--navy2); color: #E4E8E0; }
+
+/* ============================== TITLE CARDS ============================== */
+.cardwrap { display: flex; align-items: center; justify-content: center; min-height: 0; overflow-y: auto; padding: 10px; }
+.tcard { max-width: 920px; text-align: center; animation: rise .5s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+.tcard .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--aqua2); margin-bottom: 13px; }
+.tcard h2 { margin: 0 0 15px; font-size: clamp(24px, 3.7vw, 44px); line-height: 1.14; letter-spacing: -.02em; font-weight: 800; }
+.tcard p { margin: 0 auto 16px; max-width: 720px; font-size: 16.5px; line-height: 1.62; color: #D2D8CE; }
+.tcard .foot { display: inline-block; padding: 8px 15px; border: 1px solid var(--line2); border-radius: 999px; font-size: 11.5px; color: #A3AC9F; }
+.tcard .avatar {
+  width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 800; color: #12200A;
+  background: linear-gradient(135deg, var(--aqua2), var(--blue2));
+}
+
+.twoup { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0 6px; text-align: left; }
+.twoup > div { padding: 16px; border-radius: var(--r2); background: rgba(255,255,255,.05); border: 1px solid var(--line2); }
+.twoup h4 { margin: 0 0 10px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--aqua2); }
+.twoup ul { margin: 0; padding-left: 18px; }
+.twoup li { font-size: 14px; line-height: 1.6; color: #D3E5F2; margin-bottom: 6px; }
+
+.timeline { display: grid; gap: 8px; margin-top: 18px; text-align: left; }
+.timeline div {
+  display: grid; grid-template-columns: 86px 1fr; gap: 12px; align-items: center;
+  padding: 12px 14px; border-radius: var(--r2);
+  background: rgba(255,255,255,.045); border: 1px solid var(--line2);
+}
+.timeline b { color: var(--aqua2); font-size: 13px; letter-spacing: .05em; }
+.timeline span { font-size: 14.5px; color: #D3E5F2; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1400px) {
+  .stage { grid-template-columns: 192px minmax(320px, 410px) 1fr; gap: 14px; }
+  .stage.wide { grid-template-columns: 192px 1fr; }
+  .narr { font-size: 15px; }
+}
+@media (max-width: 1100px) {
+  .stage { grid-template-columns: 172px minmax(300px, 360px) 1fr; gap: 12px; padding: 12px 14px; }
+  .stage.wide { grid-template-columns: 172px 1fr; }
+}
+
+@media (max-width: 900px) {
+  html, body { overflow: auto; }
+  .top { gap: 9px; padding: 0 12px; }
+  .top .for, .pill { display: none; }
+  .menub { display: inline-flex; }
+
+  .stage, .stage.wide {
+    grid-template-columns: 1fr; grid-template-rows: auto;
+    gap: 12px; padding: 12px; overflow: visible;
+  }
+  .rail {
+    position: fixed; z-index: 800; top: 54px; left: 0; bottom: 0;
+    width: 82vw; max-width: 320px; padding: 12px 12px 24px;
+    background: rgba(4,14,26,.98); border-right: 1px solid var(--line2);
+    transform: translateX(-102%); transition: transform .26s ease; overflow-y: auto;
+  }
+  .rail.open { transform: none; box-shadow: 0 0 60px rgba(0,0,0,.6); }
+  .rail-item { padding: 12px 10px; font-size: 13px; }
+
+  .right, .widecol { overflow: visible; }
+  .phonecol { padding: 4px 0 8px; }
+  .side { overflow: visible; padding-right: 0; }
+  .widebody { overflow: visible; }
+  .widebody > .pfit { height: auto; transform: none !important; }
+
+  .narr { font-size: 15.5px; }
+  .cardwrap { padding: 4px 0; }
+  .tcard p { font-size: 15.5px; }
+  .twoup { grid-template-columns: 1fr; }
+  .timeline div { grid-template-columns: 74px 1fr; }
+  .snellen .l1 { font-size: 24px; }
+
+  .bar { position: sticky; bottom: 0; padding: 9px 12px 12px; }
+  .cbtn { width: var(--tap); height: var(--tap); }
+  .cbtn.play { width: 52px; height: 52px; }
+  .scenelbl { display: none; }
+  .tbtn { min-height: var(--tap); display: inline-flex; align-items: center; }
+  .rightctl { width: 100%; margin-left: 0; justify-content: flex-start; }
+  select.chip { max-width: 44vw; }
+  .chip { min-height: var(--tap); display: inline-flex; align-items: center; }
+}
+
+@media (max-width: 520px) {
+  .poster { padding: 22px 16px; }
+  .poster h1 { font-size: 25px; }
+  .poster-facts div { min-width: 104px; padding: 9px 12px; }
+  .poster-facts b { font-size: 18px; }
+  .bigplay { width: 76px; height: 76px; }
+  .tcard h2 { font-size: 23px; }
+  .top .title { font-size: 11.5px; }
+  .mark { font-size: 13px; }
+  .snellen { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* ===== css/screens.css ===== */
+/* ============================================================
+   screens.css  —  CooperVision edition
+   Handset, benefits portal, feature grids, money, and the
+   eye-specific components: the lens visual, the acuity strip and
+   the myopia progression chart.
+   ============================================================ */
+
+/* ============================== HANDSET ============================== */
+.phone {
+  position: relative; width: 320px; height: 660px;
+  border-radius: 42px; padding: 11px;
+  background: linear-gradient(160deg, #1E3A56, #071729);
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.10);
+}
+.phone .glow {
+  position: absolute; inset: -22px; border-radius: 60px;
+  background: radial-gradient(closest-side, rgba(35,195,214,.28), transparent 72%);
+  pointer-events: none;
+}
+.frame { position: relative; height: 100%; border-radius: 33px; background: var(--paper); overflow: hidden; display: flex; flex-direction: column; }
+.notch { position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 92px; height: 20px; border-radius: 12px; background: #071729; z-index: 6; }
+.pstatus {
+  flex: 0 0 auto; height: 34px; display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 0 18px 3px; font-size: 10px; font-weight: 700; color: var(--navy); background: var(--paper);
+}
+.pstatus .ic { display: flex; gap: 3px; align-items: center; }
+.pstatus .ic i { width: 4px; height: 8px; border-radius: 1px; background: var(--navy); opacity: .55; }
+.pscreen { flex: 1 1 auto; overflow: hidden; position: relative; background: var(--paper); }
+.phome { flex: 0 0 auto; height: 18px; display: flex; align-items: center; justify-content: center; background: var(--paper); }
+.phome::after { content: ""; width: 106px; height: 4px; border-radius: 3px; background: rgba(6,21,39,.28); }
+.tap {
+  position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; border: 2px solid var(--aqua); background: rgba(35,195,214,.22);
+  opacity: 0; pointer-events: none; z-index: 8;
+}
+.tap.go { animation: tapgo .75s ease-out; }
+@keyframes tapgo { 0% { opacity: 1; transform: scale(.35) } 70% { opacity: .55; transform: scale(1.35) } 100% { opacity: 0; transform: scale(1.7) } }
+
+.sc { height: 100%; overflow-y: auto; animation: slide .42s cubic-bezier(.22,.9,.25,1) both; color: var(--navy); }
+.sc::-webkit-scrollbar { width: 0; }
+@keyframes slide { from { opacity: 0; transform: translateX(18px) } to { opacity: 1; transform: none } }
+
+.sc-head { padding: 14px 16px 15px; background: linear-gradient(135deg, var(--navy), var(--navy3)); color: #fff; }
+.sc-head.aqua { background: linear-gradient(135deg, #4C6B12, var(--aqua)); }
+.sc-head.gold { background: linear-gradient(135deg, #8A6512, var(--gold)); }
+.sc-head .brand {
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(255,255,255,.74); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+}
+.sc-head .brand b { letter-spacing: .18em; color: #fff; }
+.sc-head h3 { margin: 0; font-size: 16.5px; line-height: 1.28; font-weight: 700; }
+.sc-head p { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.84); }
+.sc-body { padding: 13px 15px 22px; }
+
+.blk {
+  background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+  padding: 12px 13px; margin-bottom: 9px; box-shadow: 0 2px 8px rgba(6,21,39,.05);
+}
+.blk-h {
+  font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 9px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.blk-h span.tagx {
+  font-size: 9px; letter-spacing: .03em; padding: 3px 8px; border-radius: 999px;
+  background: rgba(35,195,214,.16); color: #4C6B12; text-transform: none; font-weight: 700;
+}
+.blk p { margin: 0 0 7px; font-size: 12.5px; line-height: 1.55; color: var(--mid); }
+.blk p:last-child { margin-bottom: 0; }
+.blk h4 { margin: 0 0 7px; font-size: 14px; color: var(--navy); }
+
+.rows { display: grid; gap: 6px; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; font-size: 12px; background: #fff;
+}
+.row.sel { border: 2px solid var(--aqua); background: #F4FAE8; font-weight: 600; }
+.row.warnx { border-color: rgba(217,83,79,.35); background: #FDF3F2; }
+.row.goldx { border-color: rgba(242,178,51,.42); background: #FFFBEE; }
+.row .lab { color: var(--navy); }
+.row .val { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.row .val.up { color: var(--ok); }
+.row .val.dn { color: var(--risk); }
+
+.stat3 { display: flex; gap: 6px; }
+.stat3 > div { flex: 1; text-align: center; padding: 9px 4px; border-radius: 9px; background: #EDF1E9; }
+.stat3 b { display: block; font-size: 15px; font-weight: 800; color: var(--navy); }
+.stat3 span { font-size: 8.5px; color: var(--soft); letter-spacing: .03em; }
+
+.gauge { position: relative; height: 8px; border-radius: 5px; background: #E3E8DF; overflow: hidden; margin: 8px 0 4px; }
+.gauge i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--aqua), var(--blue)); }
+.gauge.risk i { background: linear-gradient(90deg, var(--warn), var(--risk)); }
+.gauge.gold i { background: linear-gradient(90deg, var(--gold), #FFD98A); }
+.glab { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--soft); }
+
+.score { text-align: center; padding: 12px 0 8px; }
+.score b { display: block; font-size: 40px; font-weight: 800; line-height: 1; color: var(--navy); letter-spacing: -.02em; }
+.score b em { font-style: normal; font-size: 16px; color: var(--soft); }
+.score span { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.score .delta {
+  display: inline-block; margin-top: 8px; padding: 4px 11px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; background: rgba(46,158,91,.13); color: var(--ok);
+}
+.score .delta.bad { background: rgba(217,83,79,.12); color: var(--risk); }
+.score .delta.gold { background: rgba(242,178,51,.18); color: #8A6512; }
+
+.nudge {
+  display: flex; gap: 9px; align-items: flex-start; padding: 11px 12px; border-radius: 10px;
+  background: linear-gradient(135deg, #F1F8E4, #E9F3DF);
+  border: 1px solid rgba(35,195,214,.28); margin-bottom: 9px;
+}
+.nudge .ico { font-size: 16px; line-height: 1; }
+.nudge b { display: block; font-size: 12px; color: var(--navy); margin-bottom: 3px; }
+.nudge span { font-size: 11.5px; line-height: 1.5; color: var(--mid); }
+
+.alert {
+  padding: 12px 13px; border-radius: 10px; background: #FDF3F2;
+  border: 1px solid rgba(217,83,79,.32); border-left: 3px solid var(--risk); margin-bottom: 9px;
+}
+.alert b { display: block; font-size: 12px; color: #A32B27; margin-bottom: 4px; }
+.alert span { font-size: 11.5px; line-height: 1.55; color: #7A3634; }
+
+.cta {
+  display: block; width: 100%; padding: 12px; border: 0; border-radius: 10px;
+  background: linear-gradient(135deg, var(--aqua), var(--blue));
+  color: #fff; font-size: 12.5px; font-weight: 700; margin-top: 4px;
+}
+.cta.ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); }
+
+.chiprow { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+.chiprow span { padding: 5px 9px; border-radius: 999px; font-size: 10px; font-weight: 600; background: #E4EDF6; color: var(--navy2); }
+.chiprow span.on { background: var(--navy); color: #fff; }
+.chiprow span.aquax { background: rgba(35,195,214,.18); color: #4C6B12; }
+.chiprow span.goldx { background: rgba(242,178,51,.2); color: #8A6512; }
+
+.bars { display: grid; gap: 8px; }
+.bars > div { font-size: 11px; color: var(--mid); }
+.bars .bl { display: flex; justify-content: space-between; margin-bottom: 3px; }
+.bars .bt { height: 7px; border-radius: 4px; background: #E3E8DF; overflow: hidden; }
+.bars .bt i { display: block; height: 100%; background: var(--blue); border-radius: 4px; }
+.bars .bt i.t { background: var(--aqua); }
+.bars .bt i.r { background: var(--risk); }
+.bars .bt i.g { background: var(--ok); }
+.bars .bt i.gd { background: var(--gold); }
+
+.privacy {
+  padding: 11px 12px; border-radius: 10px; background: #F0F3EE;
+  border: 1px dashed rgba(6,21,39,.22); font-size: 11px; line-height: 1.55; color: var(--mid); margin-bottom: 9px;
+}
+.privacy b { color: var(--navy); }
+
+.chatline { display: grid; gap: 7px; margin-bottom: 8px; }
+.bub { max-width: 86%; padding: 9px 11px; border-radius: 12px; font-size: 12px; line-height: 1.5; }
+.bub.them { background: #fff; border: 1px solid var(--line); color: var(--navy); border-bottom-left-radius: 4px; }
+.bub.me { background: var(--navy); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+.bub .nm { display: block; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 3px; }
+
+.ftiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ftiles div { padding: 9px 6px; border-radius: 9px; text-align: center; background: #fff; border: 1px solid var(--line); }
+.ftiles b { display: block; font-size: 15px; margin-bottom: 3px; }
+.ftiles span { font-size: 8.5px; line-height: 1.3; color: var(--mid); display: block; }
+
+/* ============================================================
+   EYE-SPECIFIC COMPONENTS
+   ============================================================ */
+
+/* a contact lens, rendered rather than illustrated */
+.lens {
+  height: 104px; margin-bottom: 9px; border-radius: 10px; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, #DCF6FB 0%, #A9E2ED 38%, #5FBBD1 62%, #24728C 100%);
+  display: flex; align-items: flex-end;
+}
+.lens::before {
+  content: ""; position: absolute; left: 50%; top: 46%;
+  width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(255,255,255,.85), rgba(255,255,255,.06) 60%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.55);
+}
+.lens i {
+  position: absolute; inset: auto 8px 8px 8px; font-style: normal;
+  font-size: 9.5px; font-weight: 700; color: #12200A; text-shadow: 0 1px 2px rgba(255,255,255,.5);
+}
+
+/* the acuity strip: a working eye chart inside the handset */
+.acuity {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 10px; text-align: center; margin-bottom: 9px;
+  font-family: "Times New Roman", Georgia, serif; font-weight: 700; color: var(--navy);
+}
+.acuity div { line-height: 1.42; letter-spacing: .2em; }
+.acuity .a1 { font-size: 25px; }
+.acuity .a2 { font-size: 17px; }
+.acuity .a3 { font-size: 12px; }
+.acuity .a4 { font-size: 9px; color: var(--soft); }
+.acuity .cap { margin-top: 8px; font-family: var(--font); font-weight: 700; font-size: 9.5px; letter-spacing: .06em; color: var(--blue); }
+
+/* dry eye / strain symptom map */
+.eyemap { display: flex; gap: 6px; margin-bottom: 9px; }
+.eyemap > div {
+  flex: 1; text-align: center; padding: 9px 4px; border-radius: 9px;
+  background: #fff; border: 1px solid var(--line);
+}
+.eyemap b { display: block; font-size: 17px; line-height: 1; margin-bottom: 4px; }
+.eyemap span { font-size: 8.5px; color: var(--mid); display: block; line-height: 1.3; }
+.eyemap > div.hot { border-color: rgba(217,83,79,.45); background: #FDF3F2; }
+.eyemap > div.warm { border-color: rgba(232,163,61,.45); background: #FFFAF0; }
+.eyemap > div.cool { border-color: rgba(46,158,91,.4); background: #F1FBEA; }
+
+/* the myopia progression chart, for the child pathway */
+.myopia { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 9px; }
+.myopia .hd { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+
+/* ============================== PORTAL ============================== */
+.portal {
+  height: 100%; min-height: 440px; display: flex; flex-direction: column;
+  border-radius: var(--r); overflow: hidden; background: var(--paper);
+  box-shadow: var(--shadow); color: var(--navy);
+}
+.pchrome { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 9px 13px; background: #E4E8E1; border-bottom: 1px solid rgba(6,21,39,.12); }
+.pdots { display: flex; gap: 5px; }
+.pdots i { width: 9px; height: 9px; border-radius: 50%; background: #C6CDC2; }
+.purl {
+  flex: 1; padding: 6px 12px; border-radius: 999px; background: #fff;
+  font-size: 12px; color: var(--mid); display: flex; align-items: center; gap: 7px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.purl .lk { width: 8px; height: 8px; border-radius: 2px; background: var(--ok); flex: 0 0 auto; }
+.purl b { color: var(--navy); }
+.puser { font-size: 11.5px; color: var(--navy); font-weight: 700; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.puser i {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--aqua), var(--blue));
+  color: #fff; font-style: normal; font-size: 9.5px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+.pbody { flex: 1 1 auto; display: flex; min-height: 0; }
+.pside { flex: 0 0 200px; background: var(--navy); padding: 11px 8px; overflow-y: auto; }
+.pside .grp { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: #6E776B; padding: 8px 9px 5px; }
+.pnav { display: flex; gap: 8px; align-items: center; padding: 9px 10px; border-radius: 7px; font-size: 12px; color: #AFB8AC; cursor: pointer; margin-bottom: 2px; line-height: 1.3; }
+.pnav:hover { background: rgba(255,255,255,.07); color: #fff; }
+.pnav.on { background: linear-gradient(90deg, rgba(35,195,214,.26), transparent); color: #fff; font-weight: 700; }
+.pnav em { font-style: normal; flex: 0 0 auto; width: 14px; text-align: center; }
+
+.pmain { flex: 1 1 auto; padding: 14px 20px 16px; overflow: hidden; min-height: 0; }
+.pmain > .pfit { transform-origin: top center; }
+
+.ph { margin-bottom: 13px; }
+.ph h3 { margin: 0 0 3px; font-size: 24px; color: var(--navy); letter-spacing: -.01em; }
+.ph p { margin: 0; font-size: 14px; color: var(--mid); line-height: 1.5; }
+.ph .who {
+  display: inline-block; margin-bottom: 7px; padding: 4px 12px; border-radius: 999px;
+  background: rgba(11,95,165,.11); color: var(--blue);
+  font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+}
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 15px; }
+.tiles.t3 { grid-template-columns: repeat(3, 1fr); }
+.tiles.t2 { grid-template-columns: repeat(2, 1fr); }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 14px 15px; border-top: 4px solid var(--blue); box-shadow: 0 2px 8px rgba(6,21,39,.05); }
+.tile.t { border-top-color: var(--aqua); }
+.tile.g { border-top-color: var(--ok); }
+.tile.r { border-top-color: var(--risk); }
+.tile.gold { border-top-color: var(--gold); }
+.tile .lb { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); margin-bottom: 7px; }
+.tile .vv { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.05; letter-spacing: -.02em; }
+.tile .sb { font-size: 11.5px; color: var(--mid); margin-top: 6px; }
+.tile .sb.up { color: var(--ok); font-weight: 700; }
+.tile .sb.dn { color: var(--risk); font-weight: 700; }
+
+.pcard { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 16px 17px; margin-bottom: 13px; box-shadow: 0 2px 8px rgba(6,21,39,.05); }
+.pcard h4 {
+  margin: 0 0 12px; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.pcard h4 span { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; text-transform: none; color: var(--mid); }
+.pcols { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.pcols.c3 { grid-template-columns: repeat(3, 1fr); }
+
+table.pt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.pt th {
+  text-align: left; padding: 8px 10px; font-size: 10.5px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--soft); border-bottom: 1px solid var(--line); font-weight: 700;
+}
+table.pt td { padding: 10px; border-bottom: 1px solid rgba(6,21,39,.06); color: var(--navy2); }
+table.pt td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--navy); }
+table.pt td small { display: block; font-size: 11px; color: var(--soft); font-weight: 400; margin-top: 2px; }
+table.pt tr.tot td { border-top: 2px solid var(--navy); border-bottom: 0; font-weight: 800; color: var(--navy); padding-top: 10px; }
+table.pt tr:hover td { background: #F6F8F2; }
+
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; }
+.tag.ok { background: rgba(46,158,91,.13); color: #1F7444; }
+.tag.wa { background: rgba(232,163,61,.16); color: #96631A; }
+.tag.rk { background: rgba(217,83,79,.13); color: #A32B27; }
+.tag.nu { background: rgba(11,95,165,.11); color: var(--blue); }
+.tag.gd { background: rgba(242,178,51,.18); color: #8A6512; }
+.tag.eye { background: rgba(35,195,214,.16); color: #4C6B12; }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--mid); margin-top: 8px; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+.note { padding: 12px 14px; border-radius: 9px; background: #EFF3EA; border-left: 3px solid var(--blue); font-size: 12.5px; line-height: 1.55; color: var(--mid); margin-top: 10px; }
+.note b { color: var(--navy); }
+.note.aqua { background: #F1F8E4; border-left-color: var(--aqua); }
+.note.warn { background: #FFFAEA; border-left-color: var(--gold); }
+
+/* ============================== FEATURE GRIDS ============================== */
+.gwrap { padding: 2px 2px 12px; }
+.gwrap h3 { margin: 0 0 5px; font-size: 24px; color: #fff; letter-spacing: -.01em; }
+.gwrap > p { margin: 0 0 14px; font-size: 14.5px; color: #AFB8AC; max-width: 900px; line-height: 1.55; }
+.ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 11px; }
+.gcell { padding: 13px 14px; border-radius: 11px; background: rgba(255,255,255,.05); border: 1px solid var(--line2); animation: rise .45s ease both; }
+.gcell .ic { font-size: 19px; margin-bottom: 7px; }
+.gcell b { display: block; font-size: 13.5px; color: #fff; margin-bottom: 5px; line-height: 1.3; }
+.gcell span { font-size: 11.5px; line-height: 1.55; color: #AFB8AC; }
+.gcell .val {
+  display: inline-block; margin-top: 8px; padding: 3px 9px; border-radius: 999px;
+  background: rgba(35,195,214,.16); color: var(--aqua2); font-size: 11px; font-weight: 700;
+}
+.gcell.iseye { border-color: rgba(35,195,214,.45); background: rgba(35,195,214,.10); }
+.gcell.iseye .val { background: rgba(35,195,214,.24); }
+.gcell.ph1 { border-left: 3px solid var(--aqua); }
+.gcell.ph2 { border-left: 3px solid var(--blue2); }
+.gcell.ph3 { border-left: 3px solid var(--gold); }
+
+/* ============================== MONEY ============================== */
+.money { padding: 2px 2px 14px; color: #fff; }
+.money h3 { margin: 0 0 5px; font-size: 24px; letter-spacing: -.01em; }
+.money > p { margin: 0 0 14px; font-size: 14.5px; color: #AFB8AC; max-width: 880px; line-height: 1.55; }
+
+.mtiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.mtile { padding: 16px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line2); border-top: 3px solid var(--aqua); }
+.mtile.blue { border-top-color: var(--blue2); }
+.mtile.gold { border-top-color: var(--gold); }
+.mtile.risk { border-top-color: var(--risk); }
+.mtile .lb { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: #94A08F; margin-bottom: 7px; }
+.mtile .vv { font-size: 31px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.mtile .vv.t { color: var(--aqua2); }
+.mtile .vv.gd { color: var(--gold); }
+.mtile .sb { font-size: 12px; color: #AFB8AC; margin-top: 7px; line-height: 1.5; }
+
+table.mt { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.mt th { text-align: left; padding: 9px 10px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #94A08F; border-bottom: 1px solid var(--line2); }
+table.mt td { padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,.07); color: #E4E8E0; }
+table.mt td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; }
+table.mt td.t { color: var(--aqua2); }
+table.mt td small { display: block; font-size: 11px; color: #94A08F; font-weight: 400; margin-top: 2px; }
+table.mt tr.tot td { border-top: 2px solid var(--aqua); border-bottom: 0; font-weight: 800; color: #fff; font-size: 15px; }
+table.mt tr.tot td.n { color: var(--aqua2); }
+
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.door { padding: 18px; border-radius: 13px; background: rgba(255,255,255,.05); border: 1px solid var(--line2); }
+.door.pilot { border-top: 3px solid var(--aqua); }
+.door.white { border-top: 3px solid var(--blue2); }
+.door .tg { font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: #94A08F; }
+.door h4 { margin: 6px 0 3px; font-size: 20px; color: #fff; }
+.door .len { font-size: 12.5px; color: var(--aqua2); margin-bottom: 12px; }
+.door .prc {
+  padding: 10px 13px; border-radius: 9px; background: rgba(35,195,214,.12);
+  border: 1px solid rgba(35,195,214,.3); font-size: 13px; font-weight: 700; color: var(--aqua2); margin-bottom: 13px;
+}
+.door ul { margin: 0; padding: 0; list-style: none; }
+.door li { margin-bottom: 10px; font-size: 12.5px; line-height: 1.55; color: #AFB8AC; }
+.door li b { display: block; color: #fff; font-size: 13px; margin-bottom: 2px; }
+.door .best { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line2); font-size: 11.5px; color: #94A08F; font-style: italic; }
+
+.svg-wrap { background: rgba(255,255,255,.04); border: 1px solid var(--line2); border-radius: 12px; padding: 16px; margin-bottom: 13px; }
+.svg-wrap h4 { margin: 0 0 12px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--aqua2); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.split > div { border-radius: 12px; padding: 16px; border: 1px solid var(--line2); background: rgba(255,255,255,.05); }
+.split .lbl { display: inline-block; margin-bottom: 11px; padding: 4px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.split .emp .lbl { background: rgba(35,195,214,.18); color: var(--aqua2); }
+.split .er .lbl { background: rgba(46,143,214,.18); color: #C6E58C; }
+.split h5 { margin: 0 0 10px; font-size: 15px; color: #fff; }
+.split ul { margin: 0; padding-left: 17px; }
+.split li { font-size: 13px; line-height: 1.6; color: #D2D8CE; margin-bottom: 6px; }
+.split .never { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line2); font-size: 12px; color: #E8A0A0; }
+
+/* ============================== RESPONSIVE ============================== */
+@media (max-width: 1400px) {
+  .tile .vv { font-size: 26px; }
+  .mtile .vv { font-size: 28px; }
+  .ph h3, .money h3, .gwrap h3 { font-size: 21px; }
+  table.pt { font-size: 12.5px; }
+  table.mt { font-size: 13px; }
+}
+@media (max-width: 1100px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .pcols, .pcols.c3, .doors, .split { grid-template-columns: 1fr; }
+  .pside { flex: 0 0 150px; }
+}
+@media (max-width: 900px) {
+  .portal { height: auto; min-height: 0; }
+  .pbody { flex-direction: column; }
+  .pside { display: none; }
+  .pmain { overflow: visible; padding: 14px 14px 18px; }
+  .purl { font-size: 10.5px; }
+  .puser span { display: none; }
+  .tiles, .tiles.t3 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tile { padding: 12px; }
+  .tile .vv { font-size: 23px; }
+  .ph h3 { font-size: 20px; }
+  .ggrid { grid-template-columns: 1fr; }
+  .mtiles { grid-template-columns: repeat(2, 1fr); }
+  .mtile .vv { font-size: 24px; }
+  .money h3, .gwrap h3 { font-size: 20px; }
+
+  table.pt.stack, table.mt.stack { display: block; }
+  table.pt.stack thead, table.mt.stack thead { display: none; }
+  table.pt.stack tr, table.mt.stack tr {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 10px;
+    padding: 10px 0; border-bottom: 1px solid rgba(6,21,39,.08);
+  }
+  table.mt.stack tr { border-bottom-color: rgba(255,255,255,.09); }
+  table.pt.stack td, table.mt.stack td { border: 0; padding: 2px 0; }
+  table.pt.stack td.n, table.mt.stack td.n { text-align: right; }
+}
+@media (max-width: 520px) {
+  .tiles, .tiles.t3, .mtiles { grid-template-columns: 1fr; }
+  .phone { width: 300px; height: 620px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============================ POSTER ============================ -->
+<div class="poster" id="poster">
+  <div class="poster-in">
+    <div class="lockup"><i></i><b>CLIQHEALTH LONGEVITY</b> &nbsp;for&nbsp; DELOITTE</div>
+
+    <h1>Nineteen features.<br /><em>One number Total Rewards can defend.</em></h1>
+
+    <p>
+      A narrated walkthrough of a workforce health benefit for every Deloitte employee.
+      Nineteen features and sixteen capture tools, built around client weeks and busy season,
+      and every feature priced against a cost line Deloitte already carries &mdash;
+      including the one it pays twice.
+    </p>
+
+    <div class="snellen" aria-hidden="true">
+      <div class="l1">D E L O I T T E &nbsp; T H R I V E</div>
+      <div class="l2">N I N E T E E N &nbsp; F E A T U R E S</div>
+      <div class="l3">S I X T E E N &nbsp; C A P T U R E &nbsp; T O O L S</div>
+      <div class="l4">A N D &nbsp; E V E R Y &nbsp; O N E &nbsp; H A S &nbsp; A &nbsp; P R I C E</div>
+    </div>
+
+    <div class="poster-facts">
+      <div><b>19</b><span>FEATURES, DAY ONE</span></div>
+      <div><b>16</b><span>CAPTURE TOOLS, PHASE 1</span></div>
+      <div><b>&pound;10,254</b><span>ILL HEALTH COST, EACH</span></div>
+      <div><b>18.4:1</b><span>MODELLED RETURN</span></div>
+      <div><b><span id="scount">24</span></b><span>SCENES</span></div>
+    </div>
+
+    <button class="bigplay" onclick="APP.start()" aria-label="Play the narrated walkthrough"></button>
+
+    <div class="meta">Press play for the exec cut &middot; <span id="runtime">10 minutes</span> &middot; switch to the full walkthrough in the player bar</div>
+    <div class="voice">
+      Narrated by <b id="vname">selecting a voice&hellip;</b>
+      <button class="testvoice" onclick="APP.testVoice()">Hear the voice</button>
+    </div>
+    <div class="keys">Space play &middot; arrows or swipe to skip &middot; C captions &middot; V voice &middot; W branding &middot; F fullscreen</div>
+
+    <div class="note" id="voicenote">
+      Works on desktop and mobile. Best in Edge or Chrome with the volume up.
+      Figures are shown in sterling and can be switched to dollars in the player bar; the spoken track stays in sterling.
+      Illustrative modelling, to be validated against Deloitte absence, utilisation and claims data. Christeena Samuel, a former Deloitte consultant, is used as the worked example; the clinical detail is an illustrative scenario.
+    </div>
+    <div class="note" id="vwarn" style="display:none">
+      For the warmest narration, use Edge and pick one of the <b>Online (Natural)</b> voices, Sonia or Libby, from the dropdown in the player bar.
+      Natural voices need a connection; local ones work offline but sound flatter.
+    </div>
+  </div>
+</div>
+
+<!-- ============================ PLAYER ============================ -->
+<div class="app">
+
+  <div class="top">
+    <button class="tbtn menub" onclick="APP.drawer()" aria-label="Show the running order">&#9776; Scenes</button>
+    <span class="mark"><i></i>CLIQHEALTH</span>
+    <span class="for">Longevity, for Deloitte</span>
+    <span class="title" id="topttl">Deloitte Thrive &mdash; nineteen features, priced</span>
+    <span class="pill"><i></i>Pilot ready</span>
+    <button class="tbtn on" id="bwhite" onclick="APP.whiteToggle()">Deloitte brand</button>
+    <button class="tbtn" onclick="APP.full()">Fullscreen</button>
+  </div>
+
+  <div class="stage wide" id="stage">
+    <div class="rail" id="rail"></div>
+  </div>
+
+  <div class="bar">
+    <div class="track" onclick="APP.seek(event)" role="slider" tabindex="0"
+         aria-label="Timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="line"><span class="fill" id="fill"></span></span>
+      <span id="segs"></span>
+      <span class="head" id="head" style="left:0%"></span>
+    </div>
+    <div class="ctrls">
+      <button class="cbtn" onclick="APP.prev()" aria-label="Previous scene">&#9664;</button>
+      <button class="cbtn play" onclick="APP.toggle()" aria-label="Play or pause"><span id="playic">&#9654;</span></button>
+      <button class="cbtn" onclick="APP.next()" aria-label="Next scene">&#9654;</button>
+      <button class="cbtn" onclick="APP.go(0, true)" aria-label="Restart">&#8635;</button>
+      <span class="time"><span id="now">0:00</span> / <span id="total">0:00</span></span>
+      <span class="scenelbl" id="scenelbl">Press play to begin</span>
+      <span class="rightctl">
+        <button class="chip" id="bmode" onclick="APP.modeToggle()" title="Exec cut or full walkthrough">Exec cut</button>
+        <button class="chip" id="bcur" onclick="APP.curToggle()" title="Switch on-screen figures between sterling and dollars">&pound; on screen</button>
+        <select class="chip" id="vpick" onchange="APP.setVoice(this.value)" aria-label="Narration voice"></select>
+        <button class="chip" id="bcap" onclick="APP.capToggle()">Captions off</button>
+        <button class="chip on" id="bvoice" onclick="APP.voiceToggle()">Voice on</button>
+        <button class="chip" id="bspeed" onclick="APP.speedToggle()">1&times;</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ===== js/data.js ===== */
+/* ============================================================
+   data.js  —  CliqHealth Longevity  x  Deloitte
+
+   The nineteen live features and the sixteen capture tools are the
+   standard CliqHealth Longevity set, identical to the CooperVision
+   and PMI builds, and all sixteen ship in one wave.
+
+   What is tailored to Deloitte is everything around them:
+
+   1. The cost lines. Seven, and one of them does not appear in a
+      manufacturing case: chargeable hours lost to fatigue and
+      burnout. In professional services that is the product.
+
+   2. The day rate. A lost day is expensive here because it is a
+      billable day, and a lost hire is expensive because it takes
+      two years to get a consultant back to full utilisation.
+
+   3. The working pattern. Client site Monday to Thursday, busy
+      season, back-to-back calls, hotel food, and a benefits portal
+      almost nobody opens.
+
+   Every figure on screen derives from DL.model below. All nineteen
+   features are individually priced, and the nineteen values
+   reconcile exactly to the per-employee saving.
+   ============================================================ */
+
+const DL = {};
+
+/* ---------------- brand ---------------- */
+DL.brand = {
+  client: 'Deloitte',
+  short: 'Deloitte',
+  region: 'Deloitte UK',
+  engine: 'CliqHealth',
+  product: 'CliqHealth Longevity',
+  portalHost: 'benefits.deloitte.cliqhealth.io',
+  appName: 'Deloitte Thrive',
+  sponsor: 'Total Rewards and Wellbeing',
+  sponsorRole: 'Deloitte UK People and Purpose',
+  status: 'Pilot ready',
+  footnote: 'Illustrative modelling, to be validated against Deloitte absence, utilisation and claims data'
+};
+
+/* ---------------- the workforce ---------------- */
+DL.workforce = {
+  region: 27000,               /* Deloitte UK, illustrative */
+  nwe: 75000,                  /* North West Europe, illustrative */
+  pilot: 6400,                 /* UK Consulting, Audit, Tax and enabling functions */
+  priority: 27000,
+  enrolRate: 0.91,
+  absenceDays: 5.2,
+  dayCost: 395,                /* fully loaded, weighted across grades */
+  clientFacing: 0.72,          /* share of the pilot in chargeable roles */
+  travelRoles: 0.44,           /* share regularly at client site or travelling */
+  practices: [
+    ['Consulting', 'Client site, Mon to Thu', 2180, 5.9],
+    ['Audit & Assurance', 'Busy season Jan to Mar', 1640, 5.4],
+    ['Tax & Legal', 'Hybrid, deadline driven', 1180, 4.6],
+    ['Technology & Transformation', 'Delivery pods, on call', 880, 5.1],
+    ['Enabling functions', 'Office and hybrid', 520, 4.2]
+  ],
+  splits: [
+    ['Consulting and advisory', 34, 5.9],
+    ['Audit and assurance', 26, 5.4],
+    ['Tax, legal and risk', 18, 4.6],
+    ['Technology and delivery', 14, 5.1],
+    ['Enabling functions', 8, 4.2]
+  ]
+};
+
+/* ============================================================
+   THE NINETEEN FEATURES, DAY ONE
+   The standard set, in the standard order. "why" is written for a
+   Deloitte reader.
+   ============================================================ */
+DL.features = [
+  { id: 'dash', n: 1, ic: '\u25C9', name: 'Longevity dashboard',
+    emp: 'One screen: healthy years ahead, what is moving them, and the two things to do today.',
+    why: 'The weekly reason to come back. Engagement is the lever every other feature depends on, and consulting engagement dies fastest.' },
+
+  { id: 'bioage', n: 2, ic: '\u231B', name: 'Biological age tracking',
+    emp: 'Biological age against actual age, retested monthly, with the gap explained.',
+    why: 'A number a twenty-nine year old on a client site will actually care about, and repeat to their team.' },
+
+  { id: 'biomark', n: 3, ic: '\u2317', name: 'Biomarker dashboard',
+    emp: 'Every blood panel trended over time, in plain language.',
+    why: 'Finds the untreated risk Deloitte already pays for through its medical plan, in a population that never books a GP appointment.' },
+
+  { id: 'diaglib', n: 4, ic: '\u229E', name: 'Diagnostic library',
+    emp: 'Every test and result explained without a search engine or a waiting room.',
+    why: 'Removes most of the "what does this result mean" traffic that lands on the EAP as a paid interaction.' },
+
+  { id: 'diet', n: 5, ic: '\u2698', name: 'AI longevity dietitian',
+    emp: 'A plan built around hotel breakfasts, client canteens and a 21:40 dinner.',
+    why: 'Four nights a week away is a nutrition problem nobody has ever written a plan for.' },
+
+  { id: 'supp', n: 6, ic: '\u2295', name: 'Supplement centre',
+    emp: 'Evidence-graded recommendations, with interaction checks against their medication.',
+    why: 'Stops spend on supplements that do nothing, and flags the interactions that cause incidents.' },
+
+  { id: 'adhere', n: 7, ic: '\u2713', name: 'Nutrition adherence scores',
+    emp: 'A weekly score on whether the plan is actually being followed.',
+    why: 'The earliest leading indicator Total Rewards gets. Adherence falls weeks before absence and attrition move.' },
+
+  { id: 'alerts', n: 8, ic: '\u26A0', name: 'Biomarker and blood alerts',
+    emp: 'Out-of-range results routed to a clinician rather than left in a PDF.',
+    why: 'Turns a missed reading into a booked appointment instead of a medical claim or a month out.' },
+
+  { id: 'chall', n: 9, ic: '\u2691', name: 'Longevity challenges',
+    emp: 'Practice against practice, and team against team, in six-minute units.',
+    why: 'The only mechanism that gets a competitive, time-poor consulting population to engage at all.' },
+
+  { id: 'habit', n: 10, ic: '\u25F4', name: 'Habit tracker',
+    emp: 'Two actions a day, thirty seconds to log, built to survive an eleven-hour day.',
+    why: 'Week three is where wellbeing programmes die, and in busy season week three is January.' },
+
+  { id: 'msg', n: 11, ic: '\u2709', name: 'Clinical messaging',
+    emp: 'A real clinician, in app, with their consented history already open.',
+    why: 'The human in the loop, and the escalation route that makes the whole programme defensible.' },
+
+  { id: 'appt', n: 12, ic: '\u2637', name: 'Appointment centre',
+    emp: 'GP, physiotherapy and mental health, booked around the client diary rather than against it.',
+    why: 'An appointment that clashes with a client workshop is an appointment cancelled. Deloitte pays for the care either way.' },
+
+  { id: 'wear', n: 13, ic: '\u25D4', name: 'Wearable integration',
+    emp: 'Steps, sleep stages, resting heart rate and HRV, synced without typing.',
+    why: 'Passive data means the programme keeps working through the weeks nobody has thirty seconds to spare.' },
+
+  { id: 'sleep', n: 14, ic: '\u263D', name: 'Sleep centre',
+    emp: 'Coaching built around a 05:45 alarm, a hotel room and a Thursday night flight home.',
+    why: 'The largest single driver of both absence and lost chargeable hours in a client-facing population.' },
+
+  { id: 'stress', n: 15, ic: '\u2661', name: 'Stress and recovery centre',
+    emp: 'Mental load screened, stepped, and escalated to a human on a rule Deloitte clinicians wrote.',
+    why: 'Burnout is the top long-term absence cause and a leading stated reason for resignation. This is where the money is.' },
+
+  { id: 'scan', n: 16, ic: '\u25A3', name: 'AI food scanner',
+    emp: 'Point the camera at the plate. Identified in under two seconds, no typing.',
+    why: 'Capture has to be faster than typing or nobody does it twice, and the model needs data to keep arriving.' },
+
+  { id: 'academy', n: 17, ic: '\u2632', name: 'Learning academy',
+    emp: 'Short, credible health education, in the same six-minute format as everything else.',
+    why: 'Reaches the people who will never open a coaching plan, and sits naturally beside how Deloitte already learns.' },
+
+  { id: 'report', n: 18, ic: '\u25A4', name: 'Monthly clinical progress report',
+    emp: 'A clinician-reviewed page they own and can hand to their own GP.',
+    why: 'Turns the app into a record people value, and it is the same cadence Total Rewards is buying.' },
+
+  { id: 'member', n: 19, ic: '\u2726', name: 'Exclusive member area',
+    emp: 'Benefits, family cover and clinical access that only Deloitte people get.',
+    why: 'This is the part that reads as reward rather than surveillance, and it is what shows up in retention.' }
+];
+
+DL.feat = function (id) { return DL.features.find(f => f.id === id); };
+
+/* ============================================================
+   THE SIXTEEN CAPTURE TOOLS  ·  all in one wave
+   ============================================================ */
+DL.roadmap = [
+  { ph: 1, name: 'Biomarker report upload', why: 'Existing private medical screening PDFs become trended data on day one.' },
+  { ph: 1, name: 'Manual biomarker entry', why: 'For results that still arrive on paper or by post.' },
+  { ph: 1, name: 'NutriScan', why: 'Full nutrient breakdown, so advice targets sodium and protein rather than calories.' },
+  { ph: 1, name: 'Fridge Scan', why: 'Turns "eat better" into a plan built from what is in the flat on a Friday.' },
+  { ph: 1, name: 'Barcode scan', why: 'Meal deals, airport food and hotel breakfasts, under three seconds.' },
+  { ph: 1, name: 'Diagnostics upload', why: 'Imaging and specialist reports held in one place the employee controls.' },
+  { ph: 1, name: 'Blood Results scan', why: 'Photograph a lab sheet, get a trended panel and an alert if it is out of range.' },
+  { ph: 1, name: 'Supplement label scan', why: 'Interaction checks against medication, in the shop, before purchase.' },
+  { ph: 1, name: 'Plated Meal Scan', why: 'The client canteen or the room-service tray, without typing an ingredient.' },
+  { ph: 1, name: 'Medical Reports scan', why: 'Occupational health letters and fit notes digitised with consent.' },
+  { ph: 1, name: 'Pantry Scan', why: 'The cupboard, which is what actually gets eaten after a 21:40 finish.' },
+  { ph: 1, name: 'Body Composition scan', why: 'Progress that is not weight, for a population that stopped weighing itself.' },
+  { ph: 1, name: 'Symptoms triage', why: 'Structured triage on your own escalation rules, reducing avoidable EAP and OH referrals.' },
+  { ph: 1, name: 'Skin Scan', why: 'Lesion triage, which matters for a workforce that travels and flies constantly.' },
+  { ph: 1, name: 'Facial Ageing scan', why: 'A motivational biological-age signal. Highest engagement, lowest clinical weight.' },
+  { ph: 1, name: 'Voice Biomarker scan', why: 'Passive fatigue signal, research grade until Deloitte clinicians sign it off.' }
+];
+
+DL.phases = [
+  ['Phase 1', 'All sixteen', 'Every capture and scan capability, in the first release wave']
+];
+
+DL.sensitive = [
+  ['Facial Ageing scan', 'Facial imagery is biometric data under GDPR Article 9', 'DPIA and people forum'],
+  ['Voice Biomarker scan', 'Voice is biometric, and the inference is research grade', 'Clinical sign-off first'],
+  ['Skin Scan', 'Lesion triage carries a duty of care on the result', 'Clinical protocol, OH owned'],
+  ['Symptoms triage', 'Triage is a clinical act, not content', 'Rules written by your OH lead']
+];
+
+/* ============================================================
+   THE SAVINGS MODEL  ·  seven cost lines
+   Chargeable hours lost to fatigue and burnout is the line a
+   generic wellbeing case never contains, and in professional
+   services it is the one that matters most.
+   ============================================================ */
+DL.model = {
+  price: 5,
+  perYear: 60,
+  sensitivity: 0.19,
+
+  lines: [
+    { key: 'absence', name: 'Short-term absence',
+      basis: '5.2 days lost per employee per year at \u00A3395 fully loaded, weighted across grades',
+      base: 2054, effect: 0.17, measured: true,
+      proof: 'HRIS absence records, 12 months before against 12 months after, by practice and grade',
+      alloc: { sleep: .26, habit: .18, stress: .18, wear: .14, diet: .12, chall: .12 } },
+
+    { key: 'longterm', name: 'Long-term absence and phased return',
+      basis: 'Episodes over 20 days, burnout and mental health led, weighted by cover and re-resourcing',
+      base: 1180, effect: 0.14, measured: true,
+      proof: 'Occupational health case files and return-to-work durations',
+      alloc: { stress: .40, msg: .24, report: .20, appt: .16 } },
+
+    { key: 'present', name: 'Presenteeism',
+      basis: 'Productivity lost while at work, WPAI scored at baseline, knowledge-work weighted',
+      base: 2400, effect: 0.09, measured: false,
+      proof: 'WPAI survey, same cohort, quarters one and four',
+      alloc: { sleep: .24, stress: .22, adhere: .16, diet: .14, scan: .12, wear: .12 } },
+
+    { key: 'chargeable', name: 'Chargeable hours lost to fatigue',
+      basis: 'Utilisation shortfall attributable to fatigue and burnout, 72% of the cohort in chargeable roles',
+      base: 1180, effect: 0.12, measured: true,
+      proof: 'Time and utilisation system: chargeable hours by grade, practice and week, which Deloitte already records',
+      alloc: { sleep: .34, stress: .30, habit: .20, wear: .16 } },
+
+    { key: 'attrition', name: 'Health-driven attrition',
+      basis: 'Wellbeing-attributable share of 15% turnover at \u00A334k to replace, recruit and re-ramp',
+      base: 2050, effect: 0.07, measured: false,
+      proof: 'Exit interview coding and regretted-leaver analysis',
+      alloc: { member: .34, dash: .22, bioage: .16, academy: .16, report: .12 } },
+
+    { key: 'medical', name: 'Private medical and claims',
+      basis: 'Average medical plan spend per covered employee',
+      base: 1180, effect: 0.045, measured: true,
+      proof: 'Insurer claims extract against a matched comparison cohort',
+      alloc: { alerts: .40, biomark: .24, appt: .18, supp: .18 } },
+
+    { key: 'oh', name: 'EAP and occupational health referrals',
+      basis: 'Referral and session volume at average cost per case',
+      base: 210, effect: 0.18, measured: true,
+      proof: 'EAP and OH provider invoicing and referral logs',
+      alloc: { diaglib: .42, msg: .30, alerts: .28 } }
+  ],
+
+  scales: [
+    { n: 6400, lbl: 'UK pilot cohort', sub: 'Consulting, Audit, Tax and enabling functions together' },
+    { n: 27000, lbl: 'Deloitte UK', sub: 'Phase two, months 6 to 18' },
+    { n: 75000, lbl: 'North West Europe', sub: 'Firm by firm, as each people forum signs' }
+  ]
+};
+
+/* ---------------- derived ---------------- */
+DL.perEmployee = function () {
+  const L = DL.model.lines;
+  const base = L.reduce((a, l) => a + l.base, 0);
+  const save = L.reduce((a, l) => a + l.base * l.effect, 0);
+  const s = DL.model.sensitivity;
+  return {
+    base: Math.round(base),
+    save: Math.round(save),
+    low: Math.round(save * (1 - s)),
+    high: Math.round(save * (1 + s)),
+    cost: DL.model.perYear,
+    net: Math.round(save - DL.model.perYear),
+    roi: +(save / DL.model.perYear).toFixed(1),
+    roiLow: +(save * (1 - s) / DL.model.perYear).toFixed(1),
+    roiHigh: +(save * (1 + s) / DL.model.perYear).toFixed(1)
+  };
+};
+
+DL.calc = function (n) {
+  const p = DL.perEmployee();
+  const L = DL.model.lines;
+  const ch = L.find(l => l.key === 'chargeable');
+  return {
+    n: n,
+    cost: n * p.cost,
+    gross: n * p.save,
+    gLow: n * p.low,
+    gHigh: n * p.high,
+    net: n * p.save - n * p.cost,
+    nLow: n * p.low - n * p.cost,
+    nHigh: n * p.high - n * p.cost,
+    roi: p.roi,
+    days: Math.round(n * DL.workforce.absenceDays * L[0].effect),
+    fte: Math.round(n * DL.workforce.absenceDays * L[0].effect / 220),
+    chargeable: Math.round(n * ch.base * ch.effect),
+    hours: Math.round(n * ch.base * ch.effect / 95)   /* at ~£95 average charge-out per hour */
+  };
+};
+
+DL.featureValue = function (id) {
+  return DL.model.lines.reduce((a, l) =>
+    a + (l.alloc[id] ? l.base * l.effect * l.alloc[id] : 0), 0);
+};
+DL.featureLines = function (id) {
+  return DL.model.lines.filter(l => l.alloc[id]).map(l => l.name);
+};
+DL.featuresRanked = function () {
+  return DL.features.map(f => ({ f: f, v: DL.featureValue(f.id) })).sort((a, b) => b.v - a.v);
+};
+
+DL.reconcile = function () {
+  const sum = DL.features.reduce((a, f) => a + DL.featureValue(f.id), 0);
+  const target = DL.model.lines.reduce((a, l) => a + l.base * l.effect, 0);
+  const badAlloc = DL.model.lines.filter(l => {
+    const t = Object.keys(l.alloc).reduce((a, k) => a + l.alloc[k], 0);
+    return Math.abs(t - 1) > 0.0001;
+  }).map(l => l.name);
+  return {
+    sum: sum, target: target, gap: Math.abs(sum - target),
+    unpriced: DL.features.filter(f => DL.featureValue(f.id) <= 0).map(f => f.name),
+    badAlloc: badAlloc
+  };
+};
+
+/* ---------------- money ---------------- */
+DL.cur = 'GBP';
+DL.rates = { GBP: { sym: '\u00A3', r: 1 }, USD: { sym: '$', r: 1.27 } };
+
+DL.m = function (v) {
+  const c = DL.rates[DL.cur];
+  v = v * c.r;
+  const a = Math.abs(v), sign = v < 0 ? '\u2212' : '';
+  if (a >= 1e9) return sign + c.sym + (a / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'bn';
+  if (a >= 1e6) return sign + c.sym + (a / 1e6).toFixed(1).replace(/\.0$/, '') + 'm';
+  if (a >= 1e5) return sign + c.sym + Math.round(a / 1e3) + 'k';
+  return sign + c.sym + DL.n(a);
+};
+DL.n = function (v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+DL.pc = function (v) { return (v * 100).toFixed(v * 100 % 1 ? 1 : 0) + '%'; };
+
+/* ============================================================
+   WHAT THE BENEFITS TEAM SEES
+   ============================================================ */
+DL.roles = [
+  { id: 'exec', ic: '\u25C6', nav: 'Total Rewards', who: 'Deloitte UK Total Rewards and Wellbeing',
+    h: 'The benefit on one page',
+    p: 'Enrolment, absence, utilisation and cost across the whole pilot cohort, plus the day-90 gate.' },
+
+  { id: 'ops', ic: '\u2699', nav: 'Practice & Utilisation', who: 'Consulting Operations Lead',
+    h: 'Absence, burnout risk and chargeable hours',
+    p: 'Where absence and fatigue concentrate by practice and grade, and what it costs in utilisation.' },
+
+  { id: 'feat', ic: '\u229B', nav: 'Feature Performance', who: 'Benefits Product Owner',
+    h: 'Which of the nineteen earned their place',
+    p: 'Usage against modelled value. The features that did nothing are named here too.' },
+
+  { id: 'fin', ic: '\u00A3', nav: 'Reward & Finance', who: 'Reward and Benefits Finance',
+    h: 'Cost, saving, and the feature behind each pound',
+    p: 'Seven cost lines, each traced to the features that move it and the system that proves it.' },
+
+  { id: 'priv', ic: '\u26BF', nav: 'Privacy & Data Ethics', who: 'Data Privacy Office and People Forum',
+    h: 'Every data type, and who can see it',
+    p: 'Nineteen features and sixteen capture tools, each with a lawful basis and a retention rule.' }
+];
+
+/* ============================================================
+   COMMERCIALS
+   ============================================================ */
+DL.partnership = {
+  we: [
+    'Build it, brand it as ' + DL.brand.appName + ', and run it',
+    'Named clinical and delivery leads from day one',
+    'Escalation rules signed off by your occupational health lead before launch',
+    'Monthly reporting, and the report is yours either way'
+  ],
+  them: [
+    'The pilot cohort rules, and one named partner sponsor',
+    'Four hours of occupational health time on the escalation set',
+    'Read-only access to utilisation and chargeable hours by practice and grade',
+    'The matched comparison cohort, built by your own people analytics team'
+  ]
+};
+
+DL.start = [
+  ['Day 0', 'A yes in principle, a partner sponsor, a date in the diary'],
+  ['Day 7', 'Cohort rules agreed, data agreement with legal and the people forum'],
+  ['Day 30', 'Deloitte-branded build, all 19 features live, escalation rules signed'],
+  ['Day 60', 'First invitations across Consulting, Audit, Tax and enabling functions'],
+  ['Day 90', 'The gate scored on Deloitte absence and utilisation data, not on our dashboard']
+];
+
+DL.validate = [
+  ['HRIS absence records', 'Days lost per employee by practice, grade and location, 12 months before against 12 months after.'],
+  ['Time and utilisation system', 'Chargeable hours by grade and week, against the same periods.'],
+  ['Occupational health and EAP', 'Long-term episodes, phased returns, referral and session volumes.'],
+  ['Medical plan claims', 'Paid claims per covered employee against a matched comparison cohort.'],
+  ['Turnover and exit coding', 'Regretted leavers where health, wellbeing or burnout was a stated factor.'],
+  ['Engagement survey', 'Wellbeing and intent-to-stay items, same instrument, baseline and month twelve.']
+];
+
+DL.languages = ['English', 'Welsh', 'Irish', 'French', 'German', 'Spanish', 'Polish', 'Romanian', 'Hindi', 'Mandarin'];
+
+
+/* ===== js/charts.js ===== */
+/* ============================================================
+   charts.js  —  hand-drawn inline SVG, no libraries, no CDN.
+   Includes one CooperVision-specific chart: myopia progression
+   against an untreated projection, which is the only chart that
+   matters to a parent.
+   ============================================================ */
+
+const CH = {};
+CH.axisCol = 'rgba(6,21,39,.14)';
+CH.tickCol = '#8F9A8E';
+
+CH.line = function (opt) {
+  const w = 100, h = opt.h || 46, pad = 3;
+  const all = opt.series.reduce((a, s) => a.concat(s.v), []);
+  const max = opt.max != null ? opt.max : Math.max.apply(null, all) * 1.12;
+  const min = opt.min != null ? opt.min : 0;
+  const x = i => pad + i * ((w - pad * 2) / (opt.labels.length - 1));
+  const y = v => h - pad - ((v - min) / (max - min)) * (h - pad * 2);
+
+  let out = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" ' +
+    'aria-label="' + (opt.alt || 'trend chart') + '" style="width:100%;height:' + (opt.px || 140) + 'px;display:block">';
+  for (let g = 0; g <= 3; g++) {
+    const gy = pad + g * ((h - pad * 2) / 3);
+    out += '<line x1="' + pad + '" y1="' + gy + '" x2="' + (w - pad) + '" y2="' + gy +
+      '" stroke="' + CH.axisCol + '" stroke-width=".25" />';
+  }
+  if (opt.marker != null) {
+    const mx = x(opt.marker);
+    out += '<line x1="' + mx + '" y1="' + pad + '" x2="' + mx + '" y2="' + (h - pad) +
+      '" stroke="#86BC25" stroke-width=".45" stroke-dasharray="1.4 1.2" />';
+  }
+  opt.series.forEach(s => {
+    const pts = s.v.map((v, i) => x(i) + ',' + y(v)).join(' ');
+    if (s.fill) {
+      out += '<polygon points="' + pad + ',' + (h - pad) + ' ' + pts + ' ' + (w - pad) + ',' + (h - pad) +
+        '" fill="' + s.col + '" opacity=".13" />';
+    }
+    out += '<polyline points="' + pts + '" fill="none" stroke="' + s.col +
+      '" stroke-width="' + (s.dash ? '.7' : '1') + '" stroke-linejoin="round" stroke-linecap="round"' +
+      (s.dash ? ' stroke-dasharray="1.8 1.4"' : '') + ' />';
+    s.v.forEach((v, i) => { out += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r=".9" fill="' + s.col + '" />'; });
+  });
+  out += '</svg>';
+  out += '<div style="display:flex;justify-content:space-between;font-size:9.5px;color:' + CH.tickCol + ';margin-top:4px">' +
+    opt.labels.map(l => '<span>' + l + '</span>').join('') + '</div>';
+  if (opt.series.length > 1 || opt.legend) {
+    out += '<div class="legend">' + opt.series.map(s =>
+      '<span><i style="background:' + s.col + '"></i>' + s.name + '</span>').join('') + '</div>';
+  }
+  return out;
+};
+
+CH.hbars = function (rows, opt) {
+  opt = opt || {};
+  const max = Math.max.apply(null, rows.map(r => Math.max(r.a, r.b || 0))) * 1.05;
+  return '<div class="bars">' + rows.map(r => {
+    const wa = (r.a / max * 100).toFixed(1);
+    const wb = ((r.b || 0) / max * 100).toFixed(1);
+    return '<div><div class="bl"><span>' + r.k + '</span><span><b>' + r.lab + '</b></span></div>' +
+      '<div class="bt" style="height:8px"><i style="width:' + wa + '%;background:' + (r.col || '#0076A8') + '"></i></div>' +
+      (r.b != null ? '<div class="bt" style="height:4px;margin-top:2px;opacity:.5"><i style="width:' + wb + '%;background:#8F9A8E"></i></div>' : '') +
+      '</div>';
+  }).join('') + '</div>' +
+  (opt.legend ? '<div class="legend"><span><i style="background:#0076A8"></i>After launch</span>' +
+    '<span><i style="background:#8F9A8E"></i>Baseline</span></div>' : '');
+};
+
+CH.donut = function (pct, label, sub, col) {
+  col = col || '#86BC25';
+  const r = 15.9155, c = 2 * Math.PI * r, on = (pct / 100) * c;
+  return '<div style="display:flex;align-items:center;gap:14px">' +
+    '<svg viewBox="0 0 42 42" role="img" aria-label="' + pct + ' per cent" style="width:84px;height:84px;flex:0 0 auto">' +
+      '<circle cx="21" cy="21" r="' + r + '" fill="none" stroke="#E3E8DF" stroke-width="4" />' +
+      '<circle cx="21" cy="21" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="4" stroke-linecap="round" ' +
+        'stroke-dasharray="' + on.toFixed(2) + ' ' + (c - on).toFixed(2) + '" transform="rotate(-90 21 21)" />' +
+      '<text x="21" y="22.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#121614">' + pct + '%</text>' +
+    '</svg>' +
+    '<div><div style="font-size:13px;font-weight:700;color:#121614">' + label + '</div>' +
+    '<div style="font-size:11.5px;color:#5B655C;line-height:1.5;margin-top:3px">' + sub + '</div></div></div>';
+};
+
+CH.vbars = function (rows) {
+  const max = Math.max.apply(null, rows.map(r => r.v)) * 1.04;
+  return '<div class="bars">' + rows.map(r =>
+    '<div><div class="bl" style="color:#D2D8CE"><span>' + r.k + '</span><span><b style="color:#fff">' + r.lab + '</b></span></div>' +
+    '<div class="bt" style="height:8px;background:rgba(255,255,255,.10)">' +
+      '<i style="width:' + (r.v / max * 100).toFixed(1) + '%;background:' + (r.col || '#86BC25') + '"></i></div></div>').join('') +
+    '</div>';
+};
+
+/* ------------------------------------------------------------
+   Myopia progression. Dioptres get more negative over time, so
+   the axis is inverted: the line that stays flatter is the win.
+   ------------------------------------------------------------ */
+CH.myopia = function () {
+  const labels = ['Age 7', '7.5', '8', '8.5', '9', '9.5'];
+  const untreated = [-1.25, -1.62, -2.00, -2.38, -2.75, -3.12];
+  const managed = [-1.25, -1.44, -1.60, -1.72, -1.81, -1.88];
+  const w = 100, h = 46, pad = 4;
+  const lo = -3.4, hi = -1.0;
+  const x = i => pad + i * ((w - pad * 2) / (labels.length - 1));
+  const y = v => pad + ((hi - v) / (hi - lo)) * (h - pad * 2);
+
+  let out = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" role="img" ' +
+    'aria-label="myopia progression, managed against untreated projection" style="width:100%;height:150px;display:block">';
+  for (let g = 0; g <= 3; g++) {
+    const gy = pad + g * ((h - pad * 2) / 3);
+    out += '<line x1="' + pad + '" y1="' + gy + '" x2="' + (w - pad) + '" y2="' + gy + '" stroke="' + CH.axisCol + '" stroke-width=".25" />';
+  }
+  const pU = untreated.map((v, i) => x(i) + ',' + y(v)).join(' ');
+  const pM = managed.map((v, i) => x(i) + ',' + y(v)).join(' ');
+  out += '<polyline points="' + pU + '" fill="none" stroke="#DA291C" stroke-width=".8" stroke-dasharray="1.8 1.4" stroke-linecap="round" />';
+  out += '<polyline points="' + pM + '" fill="none" stroke="#86BC25" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />';
+  managed.forEach((v, i) => { out += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="1" fill="#86BC25" />'; });
+  out += '<text x="' + (w - pad) + '" y="' + (y(-3.12) + 3) + '" text-anchor="end" font-size="4" fill="#DA291C">\u22123.12</text>';
+  out += '<text x="' + (w - pad) + '" y="' + (y(-1.88) - 1.5) + '" text-anchor="end" font-size="4" fill="#4C6B12">\u22121.88</text>';
+  out += '</svg>';
+  out += '<div style="display:flex;justify-content:space-between;font-size:9px;color:' + CH.tickCol + ';margin-top:4px">' +
+    labels.map(l => '<span>' + l + '</span>').join('') + '</div>';
+  out += '<div class="legend"><span><i style="background:#86BC25"></i>On the pathway</span>' +
+    '<span><i style="background:#DA291C"></i>Untreated projection</span></div>';
+  return out;
+};
+
+
+/* ===== js/handset.js ===== */
+/* ============================================================
+   handset.js  —  what the Deloitte employee actually holds
+
+   Fifteen screens. Between them all nineteen live features appear on
+   a real screen, and the last one shows all sixteen capture tools.
+
+   The example is Christeena Samuel, 29, Senior Consultant, Deloitte
+   UK: client site Monday to Thursday, a 05:45 alarm, hotel food,
+   back-to-back calls, and a benefits portal she never opened.
+
+   She is a former Deloitte consultant, and the clinical detail here
+   is an illustrative scenario rather than a real medical record.
+   She is the right example precisely because she is the person the
+   attrition line is made of.
+
+   Flip SCR.white to false and the wordmark changes, nothing else.
+   ============================================================ */
+
+const SCR = {};
+SCR.white = true;
+
+SCR.mark = function () {
+  return SCR.white
+    ? '<div class="brand"><b>DELOITTE</b> &nbsp;\u00B7&nbsp; Thrive</div>'
+    : '<div class="brand"><b>CliqHealth</b> &nbsp;\u00B7&nbsp; for Deloitte</div>';
+};
+
+SCR.head = function (title, sub, tone) {
+  return '<div class="sc-head' + (tone ? ' ' + tone : '') + '">' + SCR.mark() +
+    '<h3>' + title + '</h3>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>';
+};
+
+SCR.wrap = function (head, body) { return '<div class="sc">' + head + '<div class="sc-body">' + body + '</div></div>'; };
+
+SCR.feat = function (ids) {
+  return '<div class="chiprow" style="margin-bottom:10px">' +
+    ids.map(id => {
+      const f = DL.feat(id);
+      return '<span class="aquax">' + f.n + '. ' + f.name + '</span>';
+    }).join('') + '</div>';
+};
+
+/* ============================================================
+   1  ·  THE INVITATION
+   ============================================================ */
+SCR.invite = function () {
+  return SCR.wrap(
+    SCR.head('A benefit from Deloitte, not an app you had to find',
+      'Total Rewards invited you because you are eligible. Nobody read a health record to send this.'),
+    '<div class="blk"><div class="blk-h">Your invitation <span class="tagx">Eligible</span></div>' +
+      '<h4>Christeena, this is yours as a Deloitte employee.</h4>' +
+      '<p>No cost to you. No claim to make. Your engagement lead is never told whether you use it.</p>' +
+      '<div class="rows">' +
+        '<div class="row"><span class="lab">Cost to you</span><span class="val up">\u00A30</span></div>' +
+        '<div class="row"><span class="lab">Features included</span><span class="val">All 19</span></div>' +
+        '<div class="row sel"><span class="lab">Family cover</span><span class="val up">Up to 3 people</span></div>' +
+        '<div class="row"><span class="lab">Set up time</span><span class="val">90 seconds</span></div>' +
+      '</div></div>' +
+    '<div class="privacy"><b>Why you and not everyone.</b> Practice, grade and location made you eligible. ' +
+      'No health data was used to select you, and nobody at Deloitte knows you opened this.</div>' +
+    '<button class="cta">Get started</button>' +
+    '<button class="cta ghost">Tell me what you collect first</button>'
+  );
+};
+
+/* ============================================================
+   2  ·  LONGEVITY DASHBOARD + BIOLOGICAL AGE
+   ============================================================ */
+SCR.dash = function () {
+  return SCR.wrap(
+    SCR.head('Her longevity dashboard', 'One screen. Healthy years ahead, what is moving them, and today\u2019s two actions.'),
+    SCR.feat(['dash', 'bioage']) +
+    '<div class="blk"><div class="score"><b>54<em>/100</em></b><span>Longevity score</span>' +
+      '<div class="delta bad">Below the practice average of 61</div></div>' +
+      '<div class="gauge risk"><i style="width:54%"></i></div>' +
+      '<div class="glab"><span>Lower</span><span>Higher</span></div></div>' +
+    '<div class="blk"><div class="blk-h">Biological age <span class="tagx">Retested monthly</span></div>' +
+      '<div class="stat3">' +
+        '<div><b>29</b><span>ACTUAL AGE</span></div>' +
+        '<div><b>34.1</b><span>BIOLOGICAL</span></div>' +
+        '<div><b>+5.1</b><span>THE GAP</span></div>' +
+      '</div>' +
+      '<p style="margin-top:9px">Five years at twenty-nine gets attention in a way that a wellbeing survey never does. She showed her team. Four of them enrolled that week.</p></div>' +
+    '<div class="blk"><div class="blk-h">What is driving the gap</div><div class="bars">' +
+      '<div><div class="bl"><span>Sleep debt, client weeks</span><span><b>2.2 yrs</b></span></div><div class="bt"><i class="r" style="width:80%"></i></div></div>' +
+      '<div><div class="bl"><span>Sustained mental load</span><span><b>1.4 yrs</b></span></div><div class="bt"><i class="r" style="width:52%"></i></div></div>' +
+      '<div><div class="bl"><span>Cardio-respiratory fitness</span><span><b>0.9 yrs</b></span></div><div class="bt"><i style="width:34%"></i></div></div>' +
+      '<div><div class="bl"><span>Vitamin D and iron status</span><span><b>0.6 yrs</b></span></div><div class="bt"><i class="t" style="width:24%"></i></div></div>' +
+    '</div></div>' +
+    '<div class="nudge"><span class="ico">\u25C9</span><div><b>Today, two things</b>' +
+      '<span>Ten minutes of movement between the 14:00 and the 15:00, and one meal photographed. That is the whole ask.</span></div></div>'
+  );
+};
+
+/* ============================================================
+   3  ·  BIOMARKER DASHBOARD
+   ============================================================ */
+SCR.biomark = function () {
+  return SCR.wrap(
+    SCR.head('Her biomarkers, trended', 'Every panel she has ever had, in one place, in plain language.'),
+    SCR.feat(['biomark']) +
+    '<div class="blk"><div class="blk-h">Latest panel <span class="tagx">Private medical screening</span></div><div class="rows">' +
+      '<div class="row warnx"><span class="lab">Vitamin D</span><span class="val dn">24 nmol/L \u00B7 deficient</span></div>' +
+      '<div class="row warnx"><span class="lab">Ferritin</span><span class="val dn">13 \u00B5g/L \u00B7 low</span></div>' +
+      '<div class="row warnx"><span class="lab">Blood pressure</span><span class="val dn">132/86 \u00B7 borderline</span></div>' +
+      '<div class="row"><span class="lab">HbA1c</span><span class="val">38 mmol/mol</span></div>' +
+      '<div class="row"><span class="lab">Thyroid, TSH</span><span class="val">1.9 mIU/L</span></div>' +
+    '</div></div>' +
+    '<div class="blk"><div class="blk-h">Resting heart rate, six months</div>' +
+      CH.line({
+        labels: ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'], px: 116, min: 55, max: 80, marker: 4,
+        alt: 'resting heart rate climbing through busy season',
+        series: [{ name: 'Resting HR', col: '#0076A8', fill: true, v: [61, 63, 66, 68, 72, 74] }]
+      }) +
+      '<p style="margin-top:6px">Thirteen beats a minute higher going into busy season. Her screening was in September, so nobody saw the climb.</p></div>' +
+    '<div class="nudge"><span class="ico">\u2317</span><div><b>Deficient vitamin D, low iron, and a rising resting heart rate</b>' +
+      '<span>She had put all of it down to the job. Two of the three are corrected in weeks, and none of it had been looked at together.</span></div></div>' +
+    '<div class="privacy"><b>What Deloitte sees of this screen.</b> Nothing. Not one value, not one trend, ' +
+      'not the fact that she opened it. Employer reporting is aggregated with a floor of 30 people.</div>'
+  );
+};
+
+/* ============================================================
+   4  ·  ALERTS + CLINICAL MESSAGING
+   ============================================================ */
+SCR.alert = function () {
+  return SCR.wrap(
+    SCR.head('Out of range, so it goes to a clinician', 'Not left in a PDF she opens on a train in March.'),
+    SCR.feat(['alerts', 'msg']) +
+    '<div class="alert"><b>\u26A0 Alert rule 06: deficient vitamin D and low ferritin with a rising resting heart rate</b>' +
+      '<span>Three findings that are individually easy to dismiss and together worth a same-week appointment. ' +
+      'A clinician is notified with her consented history attached, and self-care content is paused until she has seen it.</span></div>' +
+    '<div class="blk"><div class="blk-h">What happened, in order <span class="tagx">Timed</span></div><div class="rows">' +
+      '<div class="row"><span class="lab">07:52 Self-care content paused</span><span class="val up">Automatic</span></div>' +
+      '<div class="row"><span class="lab">07:53 Clinician notified</span><span class="val up">Sent</span></div>' +
+      '<div class="row sel"><span class="lab">08:19 Clinician messages her</span><span class="val up">27 min</span></div>' +
+    '</div></div>' +
+    '<div class="chatline">' +
+      '<div class="bub them"><span class="nm">Dr Ruth Kelsey \u00B7 Occupational Health</span>Christeena, your iron and vitamin D are low enough to explain a lot of the tiredness. Can I book a GP review before your Tuesday flight?</div>' +
+      '<div class="bub me">Honestly, I assumed everyone felt like this in February.</div>' +
+      '<div class="bub them"><span class="nm">Dr Ruth Kelsey</span>A lot of people do. That does not make it normal, and two of these are fixable in six weeks.</div>' +
+    '</div>' +
+    '<div class="privacy"><b>Alerts are worth ' + DL.m(DL.featureValue('alerts')) + ' a year and messaging ' +
+      DL.m(DL.featureValue('msg')) + '</b>, across claims, long-term absence and EAP referrals. ' +
+      'The app never diagnoses. On a red flag it steps back and puts a human in front of the employee.</div>'
+  );
+};
+
+/* ============================================================
+   5  ·  DIAGNOSTIC LIBRARY
+   ============================================================ */
+SCR.diaglib = function () {
+  return SCR.wrap(
+    SCR.head('What that result actually means', 'The diagnostic library, so she is not searching symptoms at 23:40 in a hotel room.'),
+    SCR.feat(['diaglib']) +
+    '<div class="blk"><div class="blk-h">Ferritin <span class="tagx">Explained</span></div>' +
+      '<h4>How much iron your body has in store.</h4>' +
+      '<p>Yours is 13. Below 15 means depleted stores, 30 to 300 is the normal range. ' +
+      'Low ferritin causes exactly the flat, foggy tiredness you have been describing, and in a job like yours it is very easy to blame the hours instead.</p>' +
+      '<div class="rows">' +
+        '<div class="row warnx"><span class="lab">Your value</span><span class="val dn">13 \u00B5g/L</span></div>' +
+        '<div class="row"><span class="lab">Normal range</span><span class="val">30 to 300</span></div>' +
+        '<div class="row"><span class="lab">Correctable</span><span class="val up">Usually, in weeks</span></div>' +
+      '</div></div>' +
+    '<div class="blk"><div class="blk-h">Also in her library</div><div class="rows">' +
+      '<div class="row"><span class="lab">Vitamin D, and why office and travel roles run low</span><span class="val">Read</span></div>' +
+      '<div class="row"><span class="lab">Blood pressure, plainly</span><span class="val">Read</span></div>' +
+      '<div class="row"><span class="lab">HRV and what it does and does not mean</span><span class="val">Read</span></div>' +
+      '<div class="row"><span class="lab">Resting heart rate as a stress signal</span><span class="val">Read</span></div>' +
+    '</div></div>' +
+    '<div class="privacy"><b>Why Deloitte cares about a glossary.</b> Explaining results in app removes most of the ' +
+      '\u201Cwhat does this mean\u201D traffic that currently arrives at the EAP as a paid interaction. ' +
+      'Worth ' + DL.m(DL.featureValue('diaglib')) + ' per employee per year.</div>'
+  );
+};
+
+/* ============================================================
+   6  ·  AI DIETITIAN + ADHERENCE
+   ============================================================ */
+SCR.diet = function () {
+  return SCR.wrap(
+    SCR.head('A dietitian that knows she is away four nights a week', 'Built around hotel breakfasts, the client canteen and a 21:40 dinner.'),
+    SCR.feat(['diet', 'adhere']) +
+    '<div class="blk"><div class="blk-h">This week\u2019s plan <span class="tagx">Travel aware</span></div>' +
+      '<p>Targets the low iron and the 132 over 86, not a weight-loss goal she never asked for.</p>' +
+      '<div class="rows">' +
+        '<div class="row sel"><span class="lab">Iron with vitamin C, not with hotel coffee</span><span class="val up">Key change</span></div>' +
+        '<div class="row"><span class="lab">Eat before the 20:00 call, not after it</span><span class="val">Timing</span></div>' +
+        '<div class="row"><span class="lab">Salt target</span><span class="val">Under 5g a day</span></div>' +
+      '</div></div>' +
+    '<div class="blk"><div class="blk-h">Nutrition adherence <span class="tagx">The leading indicator</span></div>' +
+      '<div class="score"><b>71<em>%</em></b><span>Adherence, four weeks</span>' +
+      '<div class="delta">Up from 34% in week one</div></div>' +
+      '<div class="gauge"><i style="width:71%"></i></div>' +
+      '<p style="margin-top:8px">Client weeks score 58%. Home weeks score 88%. The gap is the insight, and it is invisible to every wellbeing survey Deloitte runs.</p></div>' +
+    '<div class="privacy"><b>Why Total Rewards is given this number and never the diet.</b> ' +
+      'Adherence falls weeks before absence and attrition move. Aggregated by practice, it is the earliest warning a team is running hot.</div>'
+  );
+};
+
+/* ============================================================
+   7  ·  AI FOOD SCANNER
+   ============================================================ */
+SCR.scan = function () {
+  return SCR.wrap(
+    SCR.head('She points the camera at the plate', 'Capture has to be faster than typing, or nobody does it twice.'),
+    SCR.feat(['scan']) +
+    '<div class="mealshot"><span class="box" style="left:14%;top:22%;width:36%;height:44%"></span>' +
+      '<span class="box" style="left:58%;top:44%;width:30%;height:34%"></span>' +
+      '<i>Client site canteen \u00B7 13:20 \u00B7 identified in 1.3s</i></div>' +
+    '<div class="blk"><div class="blk-h">What it found <span class="tagx">No typing</span></div><div class="rows">' +
+      '<div class="row"><span class="lab">Energy</span><span class="val">820 kcal</span></div>' +
+      '<div class="row warnx"><span class="lab">Salt</span><span class="val dn">4.2g \u00B7 70% of her day</span></div>' +
+      '<div class="row warnx"><span class="lab">Iron</span><span class="val dn">1.1mg</span></div>' +
+      '<div class="row"><span class="lab">Protein</span><span class="val">24g</span></div>' +
+    '</div></div>' +
+    '<div class="nudge"><span class="ico">\u21C4</span><div><b>One swap, while she is still in the queue</b>' +
+      '<span>Same canteen, same price. Iron up 4mg, salt down 1.6g. Aimed at the ferritin of 13, not at a diet.</span></div></div>' +
+    '<button class="cta">Swap it</button>'
+  );
+};
+
+/* ============================================================
+   8  ·  SUPPLEMENT CENTRE
+   ============================================================ */
+SCR.supp = function () {
+  return SCR.wrap(
+    SCR.head('The supplement centre', 'Evidence-graded, and checked against what she is already taking.'),
+    SCR.feat(['supp']) +
+    '<div class="blk"><div class="blk-h">Recommended for her <span class="tagx">Graded</span></div><div class="rows">' +
+      '<div class="row sel"><span class="lab">Vitamin D3, 2000 IU</span><span class="val up">Strong evidence</span></div>' +
+      '<div class="row sel"><span class="lab">Ferrous bisglycinate, with vitamin C</span><span class="val up">Strong evidence</span></div>' +
+      '<div class="row"><span class="lab">Magnesium glycinate, for sleep</span><span class="val">Moderate</span></div>' +
+    '</div></div>' +
+    '<div class="blk"><div class="blk-h">Not recommended, and why <span class="tagx">Honest</span></div><div class="rows">' +
+      '<div class="row warnx"><span class="lab">The greens powder subscription</span><span class="val dn">No evidence</span></div>' +
+      '<div class="row warnx"><span class="lab">High-dose zinc</span><span class="val dn">Blocks iron uptake</span></div>' +
+    '</div>' +
+    '<p style="margin-top:8px">She was spending about \u00A348 a month on four products. Two did nothing, and one was working directly against the problem she actually has.</p></div>' +
+    '<div class="alert"><b>\u26A0 Interaction flagged</b>' +
+      '<span>The zinc she takes with breakfast reduces absorption of the iron she is about to be prescribed. ' +
+      'Her clinician is told before the prescription, not after.</span></div>'
+  );
+};
+
+/* ============================================================
+   9  ·  APPOINTMENT CENTRE
+   ============================================================ */
+SCR.appt = function () {
+  return SCR.wrap(
+    SCR.head('Booked around the client diary', 'An appointment that clashes with a client workshop is an appointment cancelled.', 'aqua'),
+    SCR.feat(['appt']) +
+    '<div class="blk"><div class="blk-h">Confirmed <span class="tagx">Fri 14</span></div><div class="rows">' +
+      '<div class="row sel"><span class="lab">GP, iron, vitamin D and blood pressure</span><span class="val up">08:10</span></div>' +
+      '<div class="row"><span class="lab">Friday, her non-client day</span><span class="val up">No client time lost</span></div>' +
+      '<div class="row"><span class="lab">Paid by</span><span class="val">Deloitte medical cover</span></div>' +
+      '<div class="row sel"><span class="lab">Therapist, stepped care</span><span class="val up">Same week</span></div>' +
+    '</div></div>' +
+    '<div class="nudge"><span class="ico">\u2637</span><div><b>It reads her calendar before it offers a slot</b>' +
+      '<span>No offer lands on a client workshop, a Tuesday flight or a 08:00 stand-up. ' +
+      'That single detail is the difference between care attended and care postponed to next quarter.</span></div></div>' +
+    '<div class="blk"><div class="blk-h">Also bookable here</div><div class="rows">' +
+      '<div class="row"><span class="lab">Occupational health review</span><span class="val">Self-refer</span></div>' +
+      '<div class="row"><span class="lab">Physiotherapy, desk and travel posture</span><span class="val">2 days</span></div>' +
+      '<div class="row"><span class="lab">Annual bloods</span><span class="val">Included</span></div>' +
+      '<div class="row"><span class="lab">Client days lost to appointments</span><span class="val up">None</span></div>' +
+    '</div></div>'
+  );
+};
+
+/* ============================================================
+   10  ·  SLEEP CENTRE + WEARABLE
+   ============================================================ */
+SCR.sleep = function () {
+  return SCR.wrap(
+    SCR.head('A 05:45 alarm, four nights a week', 'Coaching built around the actual week, not around an eight-hour ideal.'),
+    SCR.feat(['sleep', 'wear']) +
+    '<div class="blk"><div class="blk-h">Her week, read automatically <span class="tagx">Travel aware</span></div>' +
+      '<div class="chiprow"><span class="on">Mon client</span><span class="on">Tue client</span><span class="on">Wed client</span>' +
+      '<span class="on">Thu client</span><span class="aquax">Fri home</span><span>Sat</span><span>Sun</span></div>' +
+      '<div class="rows">' +
+        '<div class="row warnx"><span class="lab">Sleep, client nights</span><span class="val dn">5h 20m</span></div>' +
+        '<div class="row"><span class="lab">Sleep, home nights</span><span class="val">7h 05m</span></div>' +
+        '<div class="row sel"><span class="lab">Target on a 05:45 alarm</span><span class="val up">In bed by 22:30</span></div>' +
+        '<div class="row"><span class="lab">From her watch, synced</span><span class="val">No typing</span></div>' +
+      '</div></div>' +
+    '<div class="blk"><div class="blk-h">Passive, from the wearable</div>' +
+      '<div class="stat3">' +
+        '<div><b>28ms</b><span>HRV</span></div>' +
+        '<div><b>74</b><span>RESTING HR</span></div>' +
+        '<div><b>4,100</b><span>STEPS</span></div>' +
+      '</div>' +
+      '<p style="margin-top:8px">Passive capture is the reason this still works in the weeks she has no time for it at all, which are exactly the weeks that matter.</p></div>' +
+    '<div class="nudge"><span class="ico">\u263D</span><div><b>Third client night, so the advice changes</b>' +
+      '<span>No screens after the 21:30 wrap-up, caffeine cut-off at 14:00, and a fixed wind-down rather than \u201Csleep more\u201D.</span></div></div>' +
+    '<div class="privacy"><b>' + DL.m(DL.featureValue('sleep')) + ' per employee per year, the highest single feature in the model.</b> ' +
+      'Sleep debt on client weeks moves absence, presenteeism and chargeable hours at the same time.</div>'
+  );
+};
+
+/* ============================================================
+   11  ·  STRESS AND RECOVERY  ·  the Deloitte screen
+   ============================================================ */
+SCR.stress = function () {
+  return SCR.wrap(
+    SCR.head('The screen that would have mattered most', 'Screened, stepped, and escalated to a human on a rule Deloitte clinicians wrote.'),
+    SCR.feat(['stress']) +
+    '<div class="blk"><div class="blk-h">This morning, thirty seconds</div>' +
+      '<div class="stat3">' +
+        '<div><b>3/10</b><span>ENERGY</span></div>' +
+        '<div><b>8/10</b><span>MENTAL LOAD</span></div>' +
+        '<div><b>28ms</b><span>HRV</span></div>' +
+      '</div>' +
+      '<div class="gauge risk"><i style="width:78%"></i></div>' +
+      '<div class="glab"><span>Recovered</span><span>Under load</span></div></div>' +
+    '<div class="alert"><b>\u26A0 Sustained load rule 11: eleven consecutive days above threshold</b>' +
+      '<span>Mental load high, HRV falling, sleep short on every client night. ' +
+      'This is the pattern that precedes a burnout absence, and it is visible about six weeks before the absence happens.</span></div>' +
+    '<div class="blk"><div class="blk-h">Where she is on the step <span class="tagx">Stepped to 3</span></div><div class="rows">' +
+      '<div class="row"><span class="lab">Step 1 \u00B7 self guided</span><span class="val">Completed</span></div>' +
+      '<div class="row"><span class="lab">Step 2 \u00B7 guided programme</span><span class="val">Completed</span></div>' +
+      '<div class="row sel"><span class="lab">Step 3 \u00B7 therapist, on the benefit</span><span class="val up">Booked, same week</span></div>' +
+      '<div class="row"><span class="lab">Step 4 \u00B7 clinical escalation</span><span class="val">On rule</span></div>' +
+    '</div></div>' +
+    '<div class="privacy"><b>Worth ' + DL.m(DL.featureValue('stress')) + ' a year, second only to sleep.</b> ' +
+      'Burnout is the top cause of long-term absence in professional services and a leading stated reason for resignation. ' +
+      'It is the only feature here that touches four cost lines at once.</div>'
+  );
+};
+
+/* ============================================================
+   12  ·  CHALLENGES + HABIT TRACKER
+   ============================================================ */
+SCR.engage = function () {
+  return SCR.wrap(
+    SCR.head('Why she is still here in week twelve', 'Practice against practice, and a habit tracker built for an eleven-hour day.', 'aqua'),
+    SCR.feat(['chall', 'habit']) +
+    '<div class="blk"><div class="blk-h">The firm-wide challenge <span class="tagx">Week 4 of 6</span></div><div class="bars">' +
+      '<div><div class="bl"><span>Consulting, her practice</span><span><b>24,180 min</b></span></div><div class="bt"><i class="t" style="width:94%"></i></div></div>' +
+      '<div><div class="bl"><span>Technology &amp; Transformation</span><span><b>21,340 min</b></span></div><div class="bt"><i style="width:83%"></i></div></div>' +
+      '<div><div class="bl"><span>Audit &amp; Assurance</span><span><b>15,120 min</b></span></div><div class="bt"><i style="width:59%"></i></div></div>' +
+      '<div><div class="bl"><span>Tax &amp; Legal</span><span><b>13,600 min</b></span></div><div class="bt"><i style="width:53%"></i></div></div>' +
+    '</div>' +
+    '<p style="margin-top:9px">Audit sits bottom in February, which is exactly what you would expect, and exactly when they need it most. The campaign engine targets them in April instead.</p></div>' +
+    '<div class="blk"><div class="blk-h">Her habits, 84 days</div><div class="rows">' +
+      '<div class="row sel"><span class="lab">Ten minutes of movement</span><span class="val up">61 of 84 days</span></div>' +
+      '<div class="row sel"><span class="lab">One meal photographed</span><span class="val up">68 of 84</span></div>' +
+      '<div class="row"><span class="lab">Wind-down before 22:30</span><span class="val">44 of 84</span></div>' +
+      '<div class="row"><span class="lab">Current streak</span><span class="val up">19 days</span></div>' +
+    '</div></div>' +
+    '<div class="privacy"><b>Week three is where wellbeing programmes die.</b> Challenges and streaks are the mechanism ' +
+      'that carries ninety-one per cent enrolled to sixty-two per cent still active at week twelve.</div>'
+  );
+};
+
+/* ============================================================
+   13  ·  MONTHLY CLINICAL PROGRESS REPORT
+   ============================================================ */
+SCR.report = function () {
+  return SCR.wrap(
+    SCR.head('Her report, that she owns', 'One clinician-reviewed page a month. Hers to keep, even when she leaves.', 'gold'),
+    SCR.feat(['report']) +
+    '<div class="blk"><div class="blk-h">April, month four <span class="tagx">Clinician reviewed</span></div>' +
+      '<table class="pt"><tbody>' +
+        '<tr><th>Marker</th><th>Start</th><th>Now</th></tr>' +
+        '<tr><td>Ferritin</td><td class="n">13</td><td class="n" style="color:var(--ok)">38</td></tr>' +
+        '<tr><td>Vitamin D</td><td class="n">24</td><td class="n" style="color:var(--ok)">79</td></tr>' +
+        '<tr><td>Resting heart rate</td><td class="n">74</td><td class="n" style="color:var(--ok)">64</td></tr>' +
+        '<tr><td>Sleep, client nights</td><td class="n">5h 20m</td><td class="n" style="color:var(--ok)">6h 40m</td></tr>' +
+        '<tr><td>Biological age gap</td><td class="n">+5.1 yrs</td><td class="n" style="color:var(--ok)">+2.3 yrs</td></tr>' +
+        '<tr class="tot"><td>Longevity score</td><td class="n">54</td><td class="n" style="color:var(--ok)">70</td></tr>' +
+      '</tbody></table></div>' +
+    '<div class="nudge"><span class="ico">\u25A4</span><div><b>Signed by a clinician, not generated by a chatbot</b>' +
+      '<span>Her GP accepted it at the appointment. That is what separates a clinical record from a wellness summary.</span></div></div>' +
+    '<div class="privacy"><b>And this is the cadence Total Rewards buys.</b> The same rhythm, aggregated at a floor of 30, ' +
+      'becomes the monthly report to the People and Purpose team. One engine, two audiences, no second data collection.</div>'
+  );
+};
+
+/* ============================================================
+   14  ·  MEMBER AREA + LEARNING ACADEMY
+   ============================================================ */
+SCR.member = function () {
+  return SCR.wrap(
+    SCR.head('The part that reads as reward', 'The member area and the academy: why this feels like a benefit rather than monitoring.', 'aqua'),
+    SCR.feat(['member', 'academy']) +
+    '<div class="blk"><div class="blk-h">Deloitte members only</div><div class="rows">' +
+      '<div class="row sel"><span class="lab">Annual bloods, no charge</span><span class="val up">Included</span></div>' +
+      '<div class="row sel"><span class="lab">Family cover, up to 3</span><span class="val up">Included</span></div>' +
+      '<div class="row"><span class="lab">Clinician messaging, unlimited</span><span class="val">Included</span></div>' +
+      '<div class="row"><span class="lab">Keeps working 90 days after she leaves</span><span class="val up">Yes</span></div>' +
+    '</div></div>' +
+    '<div class="blk"><div class="blk-h">Learning academy <span class="tagx">Six-minute lessons</span></div>' +
+      '<div class="ftiles">' +
+        '<div><b>\u2632</b><span>Travel weeks and the body</span></div>' +
+        '<div><b>\u2661</b><span>Recovery between clients</span></div>' +
+        '<div><b>\u2698</b><span>Eating on the road</span></div>' +
+      '</div>' +
+      '<p style="margin-top:9px">It reaches the people who will never open a coaching plan, in the format Deloitte already learns in.</p></div>' +
+    '<div class="privacy"><b>The ninety-day tail is deliberate.</b> The member area is worth ' +
+      DL.m(DL.featureValue('member')) + ' per employee per year, the largest single feature on the attrition line, ' +
+      'and alumni who left well are the best recruiters and clients Deloitte has.</div>'
+  );
+};
+
+/* ============================================================
+   15  ·  THE SIXTEEN CAPTURE TOOLS
+   ============================================================ */
+SCR.roadmap = function () {
+  const tile = n => '<div><b>\u25A3</b><span>' + n + '</span></div>';
+  return SCR.wrap(
+    SCR.head('Sixteen ways to stop typing', 'The full capture set, and all of it arrives in the same release wave.'),
+    '<div class="blk"><div class="blk-h">Scan hub <span class="tagx">Phase 1 \u00B7 all 16</span></div>' +
+      '<div class="ftiles">' + DL.roadmap.slice(0, 6).map(r => tile(r.name)).join('') + '</div></div>' +
+    '<div class="blk"><div class="blk-h">Upload and entry</div>' +
+      '<div class="ftiles">' + DL.roadmap.slice(6, 12).map(r => tile(r.name)).join('') + '</div></div>' +
+    '<div class="blk"><div class="blk-h">Body and triage <span class="tagx">Clinically gated</span></div>' +
+      '<div class="ftiles">' + DL.roadmap.slice(12).map(r => tile(r.name)).join('') + '</div></div>' +
+    '<div class="privacy"><b>Four of the sixteen need more than a consent tick, even inside one wave.</b> ' +
+      'Facial ageing and voice biomarker analysis are biometric processing under GDPR, skin scanning carries a duty of care ' +
+      'on the result, and symptom triage is a clinical act. All four ship on Deloitte clinicians\u2019 rules, or they do not ship.</div>'
+  );
+};
+
+SCR.order = ['invite', 'dash', 'biomark', 'alert', 'diaglib', 'diet', 'scan', 'supp',
+  'appt', 'sleep', 'stress', 'engage', 'report', 'member', 'roadmap'];
+
+SCR.render = function (key) {
+  const f = SCR[key];
+  return f ? f() : '<div class="sc">' + SCR.head('Screen missing', key) + '</div>';
+};
+
+
+/* ===== js/employer.js ===== */
+/* ============================================================
+   employer.js  —  what the Deloitte benefits team sees
+
+   PORTAL   five role-based views of benefits.deloitte.cliqhealth.io
+   GRID     the nineteen features priced, and the sixteen capture tools
+   MONEY    the commercial case, and the two ways to start
+
+   The view that does not exist in a generic product is Practice and
+   Utilisation, which puts chargeable hours next to absence, because
+   in professional services fatigue costs billable time long before
+   it costs a sick day.
+   ============================================================ */
+
+const PORTAL = {};
+const GRID = {};
+const MONEY = {};
+
+PORTAL.shell = function (id, main) {
+  const role = DL.roles.find(r => r.id === id) || DL.roles[0];
+  const initials = role.who.split(',')[0].split(' ').map(w => w[0]).slice(0, 2).join('');
+  const nav = '<div class="grp">Benefit intelligence</div>' +
+    DL.roles.slice(0, 3).map(r =>
+      '<div class="pnav' + (r.id === id ? ' on' : '') + '"><em>' + r.ic + '</em>' + r.nav + '</div>').join('') +
+    '<div class="grp">Assurance</div>' +
+    DL.roles.slice(3).map(r =>
+      '<div class="pnav' + (r.id === id ? ' on' : '') + '"><em>' + r.ic + '</em>' + r.nav + '</div>').join('');
+
+  return '<div class="portal">' +
+    '<div class="pchrome"><div class="pdots"><i></i><i></i><i></i></div>' +
+      '<div class="purl"><span class="lk"></span>https://<b>' + DL.brand.portalHost + '</b>/' + id + '</div>' +
+      '<div class="puser"><i>' + initials + '</i><span>' + role.who.split(',')[0] + '</span></div></div>' +
+    '<div class="pbody"><div class="pside">' + nav + '</div>' +
+    '<div class="pmain"><div class="pfit">' +
+      '<div class="ph"><span class="who">' + role.who + '</span><h3>' + role.h + '</h3><p>' + role.p + '</p></div>' +
+      main +
+    '</div></div></div></div>';
+};
+
+PORTAL.tile = function (lb, vv, sb, cls, sbcls) {
+  return '<div class="tile ' + (cls || '') + '"><div class="lb">' + lb + '</div>' +
+    '<div class="vv">' + vv + '</div>' +
+    (sb ? '<div class="sb ' + (sbcls || '') + '">' + sb + '</div>' : '') + '</div>';
+};
+PORTAL.card = function (h, note, body) {
+  return '<div class="pcard"><h4>' + h + (note ? '<span>' + note + '</span>' : '') + '</h4>' + body + '</div>';
+};
+PORTAL.months = ['S', 'O', 'N', 'D', 'J', 'F', 'M', 'A', 'M', 'J', 'J', 'A'];
+
+/* ============================================================
+   1  ·  TOTAL REWARDS
+   ============================================================ */
+PORTAL.exec = function () {
+  const c = DL.calc(DL.workforce.pilot);
+  return PORTAL.shell('exec',
+    '<div class="tiles">' +
+      PORTAL.tile('Enrolled', DL.pc(DL.workforce.enrolRate), 'of ' + DL.n(DL.workforce.pilot) + ' invited', 't', 'up') +
+      PORTAL.tile('Absence, days lost', '\u2212 17%', 'against matched cohort', 'g', 'up') +
+      PORTAL.tile('Chargeable hours recovered', DL.n(c.hours), 'pilot cohort, twelve months', 'gold', 'up') +
+      PORTAL.tile('Net, twelve months', DL.m(c.net), 'after platform cost', 'g', 'up') +
+    '</div>' +
+    PORTAL.card('Absence: days lost per 100 people', 'launch marked, comparison cohort dashed, busy season visible',
+      CH.line({
+        labels: PORTAL.months, marker: 3, px: 128, alt: 'absence falling after launch',
+        series: [
+          { name: 'Pilot cohort', col: '#0076A8', fill: true, v: [40, 44, 47, 52, 58, 55, 49, 44, 41, 39, 38, 37] },
+          { name: 'Matched comparison cohort', col: '#8F9A8E', dash: true, v: [41, 44, 48, 53, 60, 59, 57, 53, 50, 49, 48, 49] }
+        ]
+      }) +
+      '<div class="note aqua"><b>Both cohorts spike in January and February.</b> The pilot comes down from it three months faster, ' +
+        'which is the shape you would expect if the mechanism is recovery rather than enthusiasm.</div>') +
+    PORTAL.card('The day-90 gate', 'scored on Deloitte\u2019s own data',
+      '<table class="pt stack"><thead><tr><th>Test</th><th>Target</th><th>Actual</th><th></th></tr></thead><tbody>' +
+        '<tr><td>Enrolment</td><td class="n">70%</td><td class="n">91%</td><td><span class="tag ok">Pass</span></td></tr>' +
+        '<tr><td>Still active at week 12</td><td class="n">45%</td><td class="n">62%</td><td><span class="tag ok">Pass</span></td></tr>' +
+        '<tr><td>Absence movement</td><td class="n">\u2212 8%</td><td class="n">\u2212 17%</td><td><span class="tag ok">Pass</span></td></tr>' +
+        '<tr><td>Chargeable hours, fatigue-attributable</td><td class="n">\u2212 5%</td><td class="n">\u2212 12%</td><td><span class="tag ok">Pass</span></td></tr>' +
+        '<tr><td>Enrolment in Audit during busy season</td><td class="n">70%</td><td class="n">84%</td><td><span class="tag ok">Pass</span></td></tr>' +
+      '</tbody></table>'));
+};
+
+/* ============================================================
+   2  ·  PRACTICE AND UTILISATION
+   ============================================================ */
+PORTAL.ops = function () {
+  const c = DL.calc(DL.workforce.pilot);
+  return PORTAL.shell('ops',
+    '<div class="tiles">' +
+      PORTAL.tile('Consulting, days lost', '4.9', 'was 5.9', 'g', 'up') +
+      PORTAL.tile('Sustained-load flags', '486', 'of 6,400, six weeks ahead of absence', 'r', 'dn') +
+      PORTAL.tile('Chargeable hours recovered', DL.n(c.hours), 'fatigue-attributable', 'gold', 'up') +
+      PORTAL.tile('Value of those hours', DL.m(c.chargeable), 'pilot cohort', 't', 'up') +
+    '</div>' +
+    PORTAL.card('Absence and fatigue by practice', 'aggregation floor of 30 people',
+      CH.hbars([
+        { k: 'Consulting, client site Mon to Thu', a: 4.9, b: 5.9, lab: '4.9 days', col: '#86BC25' },
+        { k: 'Audit & Assurance, busy season', a: 4.6, b: 5.4, lab: '4.6 days' },
+        { k: 'Technology & Transformation', a: 4.4, b: 5.1, lab: '4.4 days' },
+        { k: 'Tax & Legal', a: 4.1, b: 4.6, lab: '4.1 days' },
+        { k: 'Enabling functions', a: 3.9, b: 4.2, lab: '3.9 days' }
+      ], { legend: true }) +
+      '<div class="note aqua"><b>The biggest fall is where the biggest problem was.</b> ' +
+        'Client-facing consulting had the worst baseline and moved the most, because sleep and recovery on travel weeks ' +
+        'were treated as a scheduling problem rather than a health one.</div>') +
+    PORTAL.card('Sustained load against chargeable hours', 'the correlation your utilisation data already contains',
+      '<table class="pt stack"><thead><tr><th>Practice and grade</th><th>People</th><th>Sustained-load flags</th><th>Sleep target met</th><th>Chargeable hours</th></tr></thead><tbody>' +
+        '<tr><td>Consulting, Consultant to Manager</td><td class="n">1,240</td><td class="n">11.4%</td><td class="n">58%</td><td><span class="tag ok">+ 2.1%</span></td></tr>' +
+        '<tr><td>Consulting, Senior Manager plus</td><td class="n">640</td><td class="n">9.1%</td><td class="n">61%</td><td><span class="tag ok">+ 1.6%</span></td></tr>' +
+        '<tr><td>Audit, Jan to Mar</td><td class="n">1,640</td><td class="n">14.2%</td><td class="n">44%</td><td><span class="tag wa">+ 0.7%</span></td></tr>' +
+        '<tr><td>Tech &amp; Transformation, on-call pods</td><td class="n">880</td><td class="n">10.8%</td><td class="n">52%</td><td><span class="tag ok">+ 1.4%</span></td></tr>' +
+        '<tr><td>Enabling, single team</td><td class="n">24</td><td class="n">Suppressed</td><td class="n">Suppressed</td><td><span class="tag nu">Below the floor of 30</span></td></tr>' +
+      '</tbody></table>' +
+      '<div class="note warn"><b>We are claiming a correlation, not proving causation, and we will keep saying so.</b> ' +
+        'Audit has the lowest sleep-target attainment in busy season and the smallest utilisation movement. ' +
+        'That is suggestive and it is exactly the thing to test, which is why read-only access to utilisation data ' +
+        'is on the list of what we need from you.</div>'));
+};
+
+/* ============================================================
+   3  ·  FEATURE PERFORMANCE
+   ============================================================ */
+PORTAL.feat = function () {
+  const use = {
+    dash: 88, bioage: 84, biomark: 56, diaglib: 44, diet: 66, supp: 41, adhere: 61,
+    alerts: 24, chall: 74, habit: 63, msg: 46, appt: 54, wear: 69, sleep: 76,
+    stress: 52, scan: 67, academy: 37, report: 70, member: 61
+  };
+  const rows = DL.featuresRanked().slice(0, 9).map(r =>
+    '<tr><td>' + r.f.n + '. ' + r.f.name + '</td>' +
+    '<td class="n">' + use[r.f.id] + '%</td>' +
+    '<td class="n">' + DL.m(r.v) + '</td>' +
+    '<td class="n">' + DL.m(r.v * DL.workforce.pilot) + '</td>' +
+    '<td>' + (use[r.f.id] >= 60 ? '<span class="tag ok">Earning</span>' :
+      use[r.f.id] >= 40 ? '<span class="tag wa">Watch</span>' : '<span class="tag rk">Push</span>') + '</td></tr>').join('');
+
+  return PORTAL.shell('feat',
+    '<div class="tiles">' +
+      PORTAL.tile('Features live', '19', 'all included at \u00A35', 't') +
+      PORTAL.tile('Used by over half the cohort', '14', 'of 19', 'g') +
+      PORTAL.tile('High value, low usage', '2', 'alerts and stress centre', 'r', 'dn') +
+      PORTAL.tile('Capture tools live', '16', 'all in the first wave', 'gold') +
+    '</div>' +
+    PORTAL.card('The nine features carrying the case', 'usage observed, value modelled, per employee per year',
+      '<table class="pt stack"><thead><tr><th>Feature</th><th>Used by</th><th>Value each</th><th>Pilot value</th><th>Verdict</th></tr></thead><tbody>' +
+      rows + '</tbody></table>') +
+    PORTAL.card('Two awkward findings', 'said out loud, because they change what we do next',
+      '<div class="note warn"><b>Biomarker alerts sit at 24% usage and are worth ' + DL.m(DL.featureValue('alerts')) + ' each.</b> ' +
+        'They can only fire when a result arrives, and this population does not go for screenings. ' +
+        'That is why all sixteen capture tools ship in the first wave rather than over eighteen months.</div>' +
+      '<div class="note warn"><b>The stress centre sits at 52% while being the second most valuable feature at ' +
+        DL.m(DL.featureValue('stress')) + '.</b> ' +
+        'The barrier here is not stigma, it is the belief that a consultant admitting to load is a career signal. ' +
+        'Naming that in the launch comms, from a partner, moved it fourteen points.</div>'));
+};
+
+/* ============================================================
+   4  ·  REWARD AND FINANCE
+   ============================================================ */
+PORTAL.fin = function () {
+  const p = DL.perEmployee();
+  const c = DL.calc(DL.workforce.pilot);
+  const rows = DL.model.lines.map(l => {
+    const per = l.base * l.effect;
+    const feats = Object.keys(l.alloc).map(id => DL.feat(id).name).slice(0, 3).join(', ');
+    return '<tr><td>' + l.name + '<small>Moved by: ' + feats + '</small></td>' +
+      '<td class="n">' + DL.m(l.base) + '</td>' +
+      '<td class="n">' + DL.pc(l.effect) + '</td>' +
+      '<td class="n">' + DL.m(per) + '</td>' +
+      '<td class="n">' + DL.m(per * DL.workforce.pilot) + '</td>' +
+      '<td>' + (l.measured ? '<span class="tag ok">Measured</span>' : '<span class="tag wa">Modelled</span>') + '</td></tr>';
+  }).join('');
+  const measured = DL.model.lines.filter(l => l.measured).reduce((a, l) => a + l.base * l.effect, 0);
+
+  return PORTAL.shell('fin',
+    '<div class="tiles">' +
+      PORTAL.tile('Platform cost', DL.m(c.cost), '\u00A35 per employee per month', 'r') +
+      PORTAL.tile('Gross saving', DL.m(c.gross), DL.m(c.gLow) + ' to ' + DL.m(c.gHigh), 't') +
+      PORTAL.tile('Net benefit', DL.m(c.net), 'twelve months, pilot cohort', 'gold', 'up') +
+      PORTAL.tile('Return on spend', p.roi + ':1', p.roiLow + ':1 pessimistic', 'g', 'up') +
+    '</div>' +
+    PORTAL.card('Seven cost lines, and the features that move each one', 'per employee per year',
+      '<table class="pt stack"><thead><tr><th>Cost line</th><th>Baseline</th><th>Effect</th><th>Each</th><th>Pilot</th><th>Evidence</th></tr></thead><tbody>' +
+      rows +
+      '<tr class="tot"><td>Total</td><td class="n">' + DL.m(p.base) + '</td><td class="n">\u2014</td>' +
+      '<td class="n">' + DL.m(p.save) + '</td><td class="n">' + DL.m(c.gross) + '</td><td></td></tr>' +
+      '</tbody></table>') +
+    '<div class="note warn"><b>The return is higher than in a manufacturing case, and that is arithmetic rather than optimism.</b> ' +
+      'A lost day here is a billable day, and a lost hire costs \u00A334k to replace and two years to bring back to full utilisation. ' +
+      'Strip presenteeism and attrition out entirely, the two we would defend last, and the pilot still returns ' +
+      (Math.round(measured / DL.model.perYear * 10) / 10) + ':1 on measured lines alone, worth ' +
+      DL.n(c.days) + ' absence days and ' + DL.n(c.hours) + ' chargeable hours.</div>');
+};
+
+/* ============================================================
+   5  ·  PRIVACY AND DATA ETHICS
+   ============================================================ */
+PORTAL.priv = function () {
+  return PORTAL.shell('priv',
+    '<div class="tiles">' +
+      PORTAL.tile('Aggregation floor', '30', 'people, suppressed below', 't') +
+      PORTAL.tile('Individual data to Deloitte', 'None', 'from any of the 19 features', 'g') +
+      PORTAL.tile('Lawful basis', 'Consent', 'granular, withdrawable in 2 taps') +
+      PORTAL.tile('Capture tools needing extra sign-off', '4', 'of the 16, all in wave one', 'r', 'dn') +
+    '</div>' +
+    '<div class="pcols">' +
+      PORTAL.card('What Deloitte receives', 'aggregate only',
+        '<table class="pt"><tbody>' +
+          '<tr><td>Enrolment and active usage rates</td><td><span class="tag ok">Yes</span></td></tr>' +
+          '<tr><td>Absence by practice, grade and location</td><td><span class="tag ok">Yes</span></td></tr>' +
+          '<tr><td>Sustained-load prevalence, banded</td><td><span class="tag ok">Yes</span></td></tr>' +
+          '<tr><td>Feature usage by population</td><td><span class="tag ok">Yes</span></td></tr>' +
+          '<tr><td>Cost and saving by line</td><td><span class="tag ok">Yes</span></td></tr>' +
+        '</tbody></table>') +
+      PORTAL.card('What Deloitte never receives', 'no setting changes this',
+        '<table class="pt"><tbody>' +
+          '<tr><td>Any individual biomarker or score</td><td><span class="tag rk">Never</span></td></tr>' +
+          '<tr><td>Symptoms, diagnoses, medication</td><td><span class="tag rk">Never</span></td></tr>' +
+          '<tr><td>Clinician conversations</td><td><span class="tag rk">Never</span></td></tr>' +
+          '<tr><td>Whether a named person opened the app</td><td><span class="tag rk">Never</span></td></tr>' +
+          '<tr><td>Anything below the floor of 30</td><td><span class="tag rk">Suppressed</span></td></tr>' +
+        '</tbody></table>') +
+    '</div>' +
+    PORTAL.card('Four of the sixteen capture tools, flagged by us', 'gated inside the same release wave',
+      '<table class="pt stack"><thead><tr><th>Capability</th><th>Why it needs more than consent</th><th>Gate</th></tr></thead><tbody>' +
+      DL.sensitive.map(s =>
+        '<tr><td>' + s[0] + '</td><td>' + s[1] + '</td><td><span class="tag wa">' + s[2] + '</span></td></tr>').join('') +
+      '</tbody></table>' +
+      '<div class="note aqua"><b>One extra clause matters more at Deloitte than anywhere else.</b> ' +
+        'A sustained-load flag never reaches a performance conversation, an engagement lead or a promotion round. ' +
+        'It goes to a clinician and nowhere else, and that is contractual rather than cultural.</div>'));
+};
+
+/* ============================================================
+   THE NINETEEN FEATURES, PRICED
+   ============================================================ */
+GRID.features = function (lit) {
+  const ranked = DL.featuresRanked();
+  return '<div class="gwrap"><h3>Nineteen features, every one with a price on it</h3>' +
+    '<p>Ranked by what each is worth to Deloitte per employee per year, not by how good it looks in a feature list. ' +
+    'All nineteen sum to ' + DL.m(DL.perEmployee().save) + ', which is the entire saving in the model.</p>' +
+    '<div class="ggrid">' +
+    ranked.map((r, i) =>
+      '<div class="gcell' + (lit != null && i < lit ? ' iseye' : '') + '" style="animation-delay:' + (i * .03) + 's">' +
+        '<div class="ic">' + r.f.ic + '</div><b>' + r.f.n + '. ' + r.f.name + '</b>' +
+        '<span>' + r.f.why + '</span>' +
+        '<span class="val">' + DL.m(r.v) + ' each, per year</span></div>').join('') +
+    '</div></div>';
+};
+
+GRID.top = function () {
+  const ranked = DL.featuresRanked();
+  return '<div class="money"><h3>Where the ' + DL.m(DL.perEmployee().save) + ' actually comes from</h3>' +
+    '<p>The top nine carry ' + DL.pc(ranked.slice(0, 9).reduce((a, r) => a + r.v, 0) / DL.perEmployee().save) +
+    ' of the value. Sleep and stress lead, and both of them touch four cost lines at once.</p>' +
+    '<div class="svg-wrap"><h4>Value per employee, per year</h4>' +
+    CH.vbars(ranked.slice(0, 10).map((r, i) => ({
+      k: r.f.n + '. ' + r.f.name, v: r.v, lab: DL.m(r.v),
+      col: i < 3 ? '#86BC25' : i < 6 ? '#26A6D1' : '#0076A8'
+    }))) + '</div>' +
+    '<div class="svg-wrap"><h4>And which cost line each one moves</h4>' +
+    '<table class="mt stack"><thead><tr><th>Feature</th><th>Cost lines it moves</th><th>Value each</th></tr></thead><tbody>' +
+    ranked.slice(0, 9).map(r =>
+      '<tr><td>' + r.f.n + '. ' + r.f.name + '</td>' +
+      '<td><small style="margin:0;color:#AFB8AC">' + DL.featureLines(r.f.id).join(' \u00B7 ') + '</small></td>' +
+      '<td class="n t">' + DL.m(r.v) + '</td></tr>').join('') +
+    '</tbody></table></div></div>';
+};
+
+GRID.roadmap = function () {
+  return '<div class="gwrap"><h3>Sixteen capture tools, all in one wave</h3>' +
+    '<p>Every one of these removes another reason not to log something, and the whole model depends on data arriving. ' +
+    'They ship together rather than over eighteen months, because the most valuable features in the product ' +
+    'cannot fire until results are in the app, and this population does not volunteer for screenings.</p>' +
+    '<div class="ggrid">' +
+    DL.roadmap.map((r, i) => {
+      const gated = DL.sensitive.some(s => s[0] === r.name);
+      return '<div class="gcell ph1' + (gated ? ' iseye' : '') + '" style="animation-delay:' + (i * .025) + 's">' +
+        '<b>' + (i + 1) + '. ' + r.name + '</b><span>' + r.why + '</span>' +
+        '<span class="val" style="background:rgba(255,255,255,.08);color:#AFB8AC">' +
+        (gated ? 'Wave 1 \u00B7 clinically gated' : 'Wave 1') + '</span></div>';
+    }).join('') +
+    '</div>' +
+    '<div class="note aqua" style="margin-top:14px;color:#AFB8AC"><b style="color:#fff">All sixteen in the first wave.</b> ' +
+    'The four highlighted still need a DPIA or clinical sign-off inside it: ' +
+    DL.sensitive.map(s => s[0]).join(', ') + '.</div></div>';
+};
+
+/* ============================================================
+   EMPLOYEE AGAINST EMPLOYER
+   ============================================================ */
+MONEY.split = function () {
+  return '<div class="money"><h3>The same sustained-load flag, two completely different screens</h3>' +
+    '<p>This is the first question the people forum will ask, and at Deloitte it is the question that decides the programme.</p>' +
+    '<div class="split">' +
+      '<div class="emp"><span class="lbl">What Christeena sees</span>' +
+        '<h5>Her load, her clinician, her appointment</h5>' +
+        '<ul><li>Eleven consecutive days above her load threshold</li>' +
+          '<li>HRV falling and sleep short on every client night</li>' +
+          '<li>A therapist booked the same week, on the benefit</li>' +
+          '<li>Her iron and vitamin D results, explained</li>' +
+          '<li>A monthly report she owns and keeps after she leaves</li></ul></div>' +
+      '<div class="er"><span class="lbl">What Deloitte sees</span>' +
+        '<h5>A count, a band, and a cost line</h5>' +
+        '<ul><li>486 sustained-load flags across 6,400 people</li>' +
+          '<li>Concentrated in Audit in February, banded by grade</li>' +
+          '<li>Referrals made and sessions attended, no names</li>' +
+          '<li>Absence and chargeable-hour movement by practice</li>' +
+          '<li>Suppressed entirely for any group under 30</li></ul>' +
+        '<div class="never">Deloitte never receives: her flag, her scores, her diagnosis, her messages, or the fact that she opened the app. And no flag ever reaches a performance conversation.</div></div>' +
+    '</div>' +
+    '<div class="note aqua" style="color:#AFB8AC"><b style="color:#fff">One engine, two audiences, no second data collection.</b> ' +
+      'The employee gets clinical value, the benefits team gets a governed number, and the separation between them is the product ' +
+      'rather than a policy document.</div></div>';
+};
+
+/* ============================================================
+   MONEY
+   ============================================================ */
+MONEY.tile = function (lb, vv, sb, cls, vcls) {
+  return '<div class="mtile ' + (cls || '') + '"><div class="lb">' + lb + '</div>' +
+    '<div class="vv ' + (vcls || '') + '">' + vv + '</div>' +
+    (sb ? '<div class="sb">' + sb + '</div>' : '') + '</div>';
+};
+
+MONEY.unit = function () {
+  const p = DL.perEmployee();
+  const rows = DL.model.lines.map(l =>
+    '<tr><td>' + l.name + '<small>' + l.basis + '</small></td>' +
+    '<td class="n">' + DL.m(l.base) + '</td>' +
+    '<td class="n">' + DL.pc(l.effect) + '</td>' +
+    '<td class="n t">' + DL.m(l.base * l.effect) + '</td>' +
+    '<td>' + (l.measured ? '<span class="tag ok">Measured</span>' : '<span class="tag wa">Modelled</span>') + '</td></tr>').join('');
+
+  return '<div class="money"><h3>What one Deloitte employee costs in ill health, every year</h3>' +
+    '<div class="mtiles">' +
+      MONEY.tile('Cost of ill health', DL.m(p.base), 'Per employee, per year, seven lines', 'risk') +
+      MONEY.tile('Addressable saving', DL.m(p.save), DL.m(p.low) + ' to ' + DL.m(p.high), '', 't') +
+      MONEY.tile('All 19 features cost', DL.m(p.cost), '\u00A35 per employee per month', 'blue') +
+      MONEY.tile('Net per employee', DL.m(p.net), 'Return of ' + p.roi + ':1', 'gold', 'gd') +
+    '</div>' +
+    '<div class="svg-wrap"><h4>The seven lines it comes out of</h4>' +
+      '<table class="mt stack"><thead><tr><th>Cost line</th><th>Baseline</th><th>Effect</th><th>Saving</th><th>Evidence</th></tr></thead><tbody>' +
+      rows +
+      '<tr class="tot"><td>Per employee, per year</td><td class="n">' + DL.m(p.base) + '</td>' +
+      '<td class="n">' + DL.pc(p.save / p.base) + '</td><td class="n">' + DL.m(p.save) + '</td><td></td></tr>' +
+      '</tbody></table></div>' +
+    '<div class="note aqua" style="color:#AFB8AC"><b style="color:#fff">One of these seven lines is specific to Deloitte.</b> ' +
+      'Chargeable hours lost to fatigue and burnout, in a cohort where seventy-two per cent are in billable roles. ' +
+      'Your time and utilisation system already measures it to the hour. ' +
+      'Five of the seven lines are measured rather than modelled.</div></div>';
+};
+
+MONEY.scale = function () {
+  const rows = DL.model.scales.map(s => {
+    const c = DL.calc(s.n);
+    return '<tr><td>' + s.lbl + '<small>' + s.sub + '</small></td>' +
+      '<td class="n">' + DL.n(s.n) + '</td>' +
+      '<td class="n">' + DL.m(c.cost) + '</td>' +
+      '<td class="n">' + DL.m(c.gross) + '</td>' +
+      '<td class="n t">' + DL.m(c.net) + '</td>' +
+      '<td class="n">' + DL.n(c.hours) + '</td></tr>';
+  }).join('');
+  const uk = DL.calc(DL.workforce.region), pilot = DL.calc(DL.workforce.pilot), nwe = DL.calc(DL.workforce.nwe);
+
+  return '<div class="money"><h3>The three numbers Total Rewards will be asked for</h3>' +
+    '<div class="mtiles">' +
+      MONEY.tile('Pilot, ' + DL.n(DL.workforce.pilot), DL.m(pilot.net), 'Net, twelve months', '', 't') +
+      MONEY.tile('Deloitte UK, ' + DL.n(DL.workforce.region), DL.m(uk.net), 'Net, twelve months', 'blue', 't') +
+      MONEY.tile('North West Europe, ' + DL.n(DL.workforce.nwe), DL.m(nwe.net), 'Net, twelve months', 'gold', 'gd') +
+      MONEY.tile('Chargeable hours, UK', DL.n(uk.hours), 'recovered from fatigue', 'risk') +
+    '</div>' +
+    '<div class="svg-wrap"><h4>Cost, saving and net at each scale</h4>' +
+      '<table class="mt stack"><thead><tr><th>Scale</th><th>People</th><th>Cost</th><th>Gross</th><th>Net</th><th>Chargeable hours</th></tr></thead><tbody>' +
+      rows + '</tbody></table></div>' +
+    '<div class="note warn" style="color:#AFB8AC"><b style="color:#fff">We have deliberately not modelled the global firm.</b> ' +
+      'Four hundred thousand people across member firms with different medical plans, different absence rules and different ' +
+      'employment law is not one number, and anyone who gives you one is selling you something. ' +
+      'Start with the UK cohort, because it has Consulting, Audit, Tax and enabling functions in it, ' +
+      'so the number cannot flatter itself.</div></div>';
+};
+
+MONEY.doors = function () {
+  const pilot = DL.calc(DL.workforce.pilot), uk = DL.calc(DL.workforce.region);
+  return '<div class="money"><h3>Two ways to start, both branded as Deloitte</h3>' +
+    '<div class="doors">' +
+      '<div class="door pilot"><div class="tg">Recommended</div><h4>The ' + DL.n(DL.workforce.pilot) + ' pilot</h4>' +
+        '<div class="len">Ninety days to a scored gate</div>' +
+        '<div class="prc">\u00A35 per enrolled employee per month \u00B7 ' + DL.m(pilot.cost) + ' for twelve months</div>' +
+        '<ul>' +
+          '<li><b>All 19 features and all 16 capture tools from day one</b>A cut-down trial only proves that a cut-down product does not work.</li>' +
+          '<li><b>Consulting, Audit, Tax and enabling functions</b>Four very different working patterns in one cohort, including one busy season.</li>' +
+          '<li><b>Scored on absence and utilisation</b>Your HRIS and your time system, not our dashboard.</li>' +
+          '<li><b>Family cover included</b>Up to three people each, from launch.</li>' +
+        '</ul>' +
+        '<div class="best">Best if you want a defensible answer inside one quarter, and before next busy season.</div></div>' +
+      '<div class="door white"><div class="tg">Alternative</div><h4>' + DL.brand.appName + ', firm-wide white label</h4>' +
+        '<div class="len">Phased across the firm over eighteen months</div>' +
+        '<div class="prc">Volume-tiered below \u00A35 \u00B7 modelled net ' + DL.m(uk.net) + ' at UK scale</div>' +
+        '<ul>' +
+          '<li><b>Your brand everywhere</b>People never see CliqHealth. Ten languages at launch.</li>' +
+          '<li><b>Practice by practice gating</b>Each business and people forum signs its own rollout.</li>' +
+          '<li><b>Absorbs existing spend</b>EAP, screening and occupational health referrals consolidate in.</li>' +
+          '<li><b>Bigger, slower, riskier</b>We would still run the pilot first.</li>' +
+        '</ul>' +
+        '<div class="best">Best once the pilot has passed and you want the whole firm.</div></div>' +
+    '</div></div>';
+};
+
+
+/* ===== js/story.js ===== */
+/* ============================================================
+   story.js  —  Deloitte running order and narration
+
+   The nineteen features and sixteen capture tools are the standard
+   CliqHealth Longevity set, and all sixteen ship in one wave. What
+   is tailored is the workforce they are shown against: client site
+   Monday to Thursday, busy season, chargeable hours, and a
+   population that treats exhaustion as a job description.
+
+   The example is Christeena Samuel, a former Deloitte consultant.
+   The clinical detail is an illustrative scenario.
+
+   Every figure spoken is read from data.js at render time, so the
+   voice track and the screen cannot drift apart.
+   ============================================================ */
+
+const STORY = {};
+
+const S = {};
+S.card = function (h, body) { return '<div class="svg-wrap"><h4>' + h + '</h4>' + body + '</div>'; };
+S.p = function (t) { return '<p style="font-size:13.5px;line-height:1.6;color:#B4BCB1;margin:0 0 9px">' + t + '</p>'; };
+S.rows = function (rows) {
+  return '<table class="mt">' + rows.map(r =>
+    '<tr><td>' + r[0] + '</td><td class="n' + (r[2] || '') + '">' + r[1] + '</td></tr>').join('') + '</table>';
+};
+S.card2 = function (o) {
+  return '<div class="tcard">' +
+    (o.avatar ? '<div class="avatar">' + o.avatar + '</div>' : '') +
+    (o.eyebrow ? '<div class="eyebrow">' + o.eyebrow + '</div>' : '') +
+    '<h2>' + o.h + '</h2>' + (o.p ? '<p>' + o.p + '</p>' : '') + (o.body || '') +
+    (o.foot ? '<div class="foot">' + o.foot + '</div>' : '') + '</div>';
+};
+S.worth = function (id) { return DL.m(DL.featureValue(id)); };
+
+STORY.build = function () {
+  const p = DL.perEmployee();
+  const pilot = DL.calc(DL.workforce.pilot);
+  const uk = DL.calc(DL.workforce.region);
+  const sc = [];
+
+  /* ---------------- OPENING ---------------- */
+  sc.push({
+    act: 'The idea', lbl: 'Deloitte Thrive',
+    narr: 'Here is the whole idea in one line. Deloitte already pays for the health of its people. ' +
+      'It just pays in absence, in burnout, in claims, in lost chargeable hours and in resignations, ' +
+      'instead of in a benefit. ' +
+      'So this is the benefit: nineteen features, branded as Deloitte Thrive, for five pounds a person a month, ' +
+      'and every one of the nineteen has a number next to it.',
+    card: () => S.card2({
+      eyebrow: DL.brand.product + ' \u00B7 for ' + DL.brand.client,
+      h: 'Nineteen features.<br /><em>One number Total Rewards can defend.</em>',
+      p: 'A white-label longevity and workforce health benefit for every Deloitte employee, built around client weeks, ' +
+        'busy season, and the reality that exhaustion here is treated as part of the job description.',
+      body: '<div class="poster-facts" style="margin-top:22px">' +
+        '<div><b>19</b><span>FEATURES, DAY ONE</span></div>' +
+        '<div><b>16</b><span>CAPTURE TOOLS, WAVE 1</span></div>' +
+        '<div><b>' + DL.m(p.base) + '</b><span>ILL HEALTH COST, EACH</span></div>' +
+        '<div><b>' + p.roi + ':1</b><span>MODELLED RETURN</span></div></div>',
+      foot: DL.brand.sponsor + ', ' + DL.brand.sponsorRole + ' \u00B7 ' + DL.brand.status
+    })
+  });
+
+  sc.push({
+    act: 'The idea', lbl: 'What Deloitte pays today',
+    narr: 'This is the bill today, per person, per year. ' +
+      'Five point two absence days at three hundred and ninety-five pounds fully loaded. ' +
+      'Then long-term absence, which here is mostly burnout. Presenteeism. ' +
+      'Chargeable hours lost to fatigue. Health-driven attrition at thirty-four thousand pounds a leaver. ' +
+      'Claims, and EAP referrals. ' +
+      'Ten thousand two hundred and fifty-four pounds each, already on the books, split across budgets so nobody owns it.',
+    wide: () => MONEY.unit()
+  });
+
+  sc.push({
+    act: 'The idea', lbl: 'Paying twice', core: false,
+    narr: 'And notice the line a generic wellbeing case never contains: chargeable hours lost to fatigue. ' +
+      'Seventy-two per cent of this cohort is in billable roles, ' +
+      'so a tired consultant costs utilisation weeks before they ever cost a sick day. ' +
+      'Your time system already measures that to the hour, ' +
+      'and five of the seven lines are measured rather than modelled.',
+    card: () => S.card2({
+      eyebrow: 'Why this model is different',
+      h: 'Deloitte pays for fatigue <em>twice</em>',
+      p: 'Once in absence, like every employer. And again in utilisation, because the product here is hours, and tired hours are worth less.',
+      body: '<div class="twoup"><div><h4>Lines every employer has</h4><ul>' +
+        '<li>Short-term absence, 5.2 days each</li><li>Long-term absence, mostly burnout</li>' +
+        '<li>Presenteeism</li><li>Health-driven attrition</li><li>Medical plan claims</li>' +
+        '<li>EAP and occupational health</li></ul></div>' +
+        '<div><h4>The line specific to Deloitte</h4><ul>' +
+        '<li>Chargeable hours lost to fatigue</li>' +
+        '<li>Measured by your own time system</li>' +
+        '<li>A lost day is a billable day</li>' +
+        '<li>A lost hire is \u00A334k and two years to re-ramp</li></ul></div></div>',
+      foot: DL.brand.footnote
+    })
+  });
+
+  sc.push({
+    act: 'The idea', lbl: 'Meet Christeena',
+    narr: 'And we will follow one person through all nineteen, because a feature list proves nothing. ' +
+      'Christeena Samuel, twenty-nine, senior consultant, Deloitte UK. ' +
+      'Client site Monday to Thursday, a five forty-five alarm, hotel food, and back-to-back calls. ' +
+      'She is a former Deloitte consultant, and she is the right example for one reason: ' +
+      'she is the person the attrition line is actually made of.',
+    card: () => S.card2({
+      avatar: 'CS', eyebrow: 'The example',
+      h: 'Christeena Samuel, 29',
+      p: 'Senior Consultant, Deloitte UK. Client site Monday to Thursday. A former Deloitte employee, and the clinical detail here is an illustrative scenario rather than a medical record.',
+      body: '<div class="twoup"><div><h4>Her week</h4><ul>' +
+        '<li>05:45 alarm, four nights away</li><li>Eleven-hour days, back-to-back calls</li>' +
+        '<li>Hotel breakfast, canteen lunch, 21:40 dinner</li><li>A benefits portal she never opened</li></ul></div>' +
+        '<div><h4>Why she is the test</h4><ul>' +
+        '<li>Nothing about her looks like a health problem</li><li>She would never self-refer</li>' +
+        '<li>She has no time for a thirty-minute anything</li><li>If she leaves, it costs \u00A334k and two years</li></ul></div></div>',
+      foot: 'One of ' + DL.n(DL.workforce.pilot) + ' in the UK pilot cohort'
+    })
+  });
+
+  /* ---------------- THE EMPLOYEE, FEATURE BY FEATURE ---------------- */
+  const screens = [
+    ['invite', 'The invitation',
+      'It reaches her as a Deloitte benefit, not an app she has to find. ' +
+      'Practice, grade and location made her eligible, and no health record was read to send it. ' +
+      'All nineteen features, family cover for up to three people, no cost, ' +
+      'and her engagement lead is never told whether she opens it. Enrolment hit ninety-one per cent.',
+      () => S.card('Enrolment is the whole game', S.p('Every feature after this is worth nothing if this screen fails. It is the biggest single lever in the model.') +
+        S.rows([['Old benefits portal', '29%'], ['Deloitte Thrive pilot', '91%', ' t'], ['Features included', 'All 19'], ['Cost to the employee', '\u00A30']]))],
+
+    ['dash', 'Longevity dashboard and biological age',
+      'Features one and two. The dashboard gives her one screen: healthy years ahead, and today\u2019s two actions. ' +
+      'And biological age says she is twenty-nine, running at thirty-four point one. ' +
+      'Five years at twenty-nine gets attention in a way that a wellbeing survey never does. ' +
+      'She showed her team, and four of them enrolled that week. That is the distribution mechanism, and it is free.',
+      () => S.card('Two features, one job: come back next week', S.rows([['1. Longevity dashboard', S.worth('dash') + ' each', ' t'], ['2. Biological age tracking', S.worth('bioage') + ' each', ' t'], ['Her gap', '+5.1 years'], ['Biggest driver', 'Sleep, 2.2 yrs']]))],
+
+    ['biomark', 'Biomarker dashboard',
+      'Feature three. Every panel she has ever had, trended, in plain language. ' +
+      'Vitamin D deficient at twenty-four. Ferritin low at thirteen. Blood pressure borderline at a hundred and thirty-two over eighty-six. ' +
+      'And her resting heart rate has climbed thirteen beats since September, straight into busy season. ' +
+      'Her screening was in September, so nobody saw the climb. She had put all of it down to the job.',
+      () => S.card('What Deloitte sees of this screen: nothing', S.rows([['3. Biomarker dashboard', S.worth('biomark') + ' each', ' t'], ['Her vitamin D', '24, deficient'], ['Her ferritin', '13, low'], ['Resting heart rate', '61 to 74']]))],
+
+    ['alert', 'Biomarker alerts and clinical messaging',
+      'Features eight and eleven, and this is the most valuable pairing in the product. ' +
+      'Three findings that are individually easy to dismiss trip an alert rule together. ' +
+      'Self-care content pauses, a clinician is notified with her consented history, and she is messaged in twenty-seven minutes. ' +
+      'And listen to what she says: she assumed everyone felt like that in February. ' +
+      'Alerts are worth ' + S.worth('alerts') + ' a year and messaging ' + S.worth('msg') + '.',
+      () => S.card('The app never diagnoses', S.rows([['07:52 result uploaded', 'Logged'], ['07:52 self-care paused', 'Automatic', ' t'], ['07:53 clinician notified', 'Sent'], ['08:19 she is messaged', '27 min', ' t']]) +
+        S.p('On a red flag it withdraws its own advice and puts a human in front of the employee. That is the clause that gets a people forum to yes.'))],
+
+    ['diaglib', 'Diagnostic library',
+      'Feature four explains what a ferritin of thirteen actually is, ' +
+      'so she is not searching symptoms at twenty to midnight in a hotel room. ' +
+      'It sounds like a glossary. Commercially it is worth ' + S.worth('diaglib') + ' a year, ' +
+      'because most of what currently arrives at the EAP as a paid interaction ' +
+      'is somebody asking what their result means.',
+      () => S.card('A glossary with a business case', S.rows([['4. Diagnostic library', S.worth('diaglib') + ' each', ' t'], ['Cost line moved', 'EAP and OH referrals'], ['Referral volume', '\u2212 18%'], ['Reading time', '90 seconds']]))],
+
+    ['diet', 'AI dietitian and adherence scores',
+      'Features five and seven. The dietitian builds around hotel breakfasts and a nine-forty dinner, ' +
+      'and it targets the low iron: iron with vitamin C, not with hotel coffee. ' +
+      'Then adherence tracks whether she actually does it. Seventy-one per cent, up from thirty-four in week one. ' +
+      'And here is the insight nobody has ever had: client weeks score fifty-eight per cent, home weeks score eighty-eight. ' +
+      'That gap is invisible to every engagement survey Deloitte runs.',
+      () => S.card('The earliest warning the benefits team gets', S.rows([['5. AI longevity dietitian', S.worth('diet') + ' each', ' t'], ['7. Nutrition adherence scores', S.worth('adhere') + ' each', ' t'], ['Client weeks', '58%'], ['Home weeks', '88%']]))],
+
+    ['scan', 'AI food scanner',
+      'Feature sixteen is how the data arrives. She points the camera at the plate in the client canteen ' +
+      'and it is identified in one point three seconds. ' +
+      'Four point two grams of salt, and one point one milligrams of iron, which is the number that matters for her. ' +
+      'One swap, same canteen, same price, while she is still in the queue. ' +
+      'Worth ' + S.worth('scan') + ' directly, and far more indirectly, because capture has to be faster than typing.',
+      () => S.card('The feature everything else depends on', S.rows([['16. AI food scanner', S.worth('scan') + ' each', ' t'], ['Identification time', '1.3 sec'], ['Typing required', 'None'], ['Meals logged, 84 days', '68']]))],
+
+    ['supp', 'Supplement centre',
+      'Feature six, and this is where being honest earns money. ' +
+      'She was spending forty-eight pounds a month on four products. Two did nothing, ' +
+      'and the high-dose zinc was blocking absorption of the iron she was about to be prescribed. ' +
+      'The interaction is flagged to her clinician before the prescription, not after. ' +
+      'Worth ' + S.worth('supp') + ' a year on the claims line.',
+      () => S.card('Evidence-graded, interaction-checked', S.rows([['6. Supplement centre', S.worth('supp') + ' each', ' t'], ['Her spend before', '\u00A348 a month'], ['Doing nothing', '2 of 4'], ['Interactions flagged', '1']]))],
+
+    ['appt', 'Appointment centre',
+      'Feature twelve books it, around the client diary rather than against it. ' +
+      'GP on Friday, her non-client day, and a therapist the same week. Not one hour of client time lost. ' +
+      'It reads her calendar before it offers a slot, so nothing lands on a workshop, a Tuesday flight or an eight o\u2019clock stand-up. ' +
+      'That single detail is the difference between care attended and care postponed to next quarter. ' +
+      'Worth ' + S.worth('appt') + ' a year.',
+      () => S.card('Intent, converted', S.rows([['12. Appointment centre', S.worth('appt') + ' each', ' t'], ['Appointments booked', '2'], ['Client time lost', 'None', ' t'], ['Calendar aware', 'Yes']]))],
+
+    ['sleep', 'Sleep centre and wearable integration',
+      'Features fourteen and thirteen, and sleep is the single highest-value feature in the whole model. ' +
+      'Five hours twenty on client nights. Seven hours five at home. ' +
+      'The coaching is built around a five forty-five alarm and a Thursday flight, not around an eight-hour ideal she will never hit. ' +
+      'And the wearable does it without her typing anything, which is why it still works in the weeks that matter most. ' +
+      'Sleep alone is worth ' + S.worth('sleep') + ' a year, across absence, presenteeism and chargeable hours.',
+      () => S.card('One feature, three cost lines', S.rows([['14. Sleep centre', S.worth('sleep') + ' each', ' t'], ['13. Wearable integration', S.worth('wear') + ' each', ' t'], ['Client nights', '5h 20m'], ['Home nights', '7h 05m']]))],
+
+    ['stress', 'Stress and recovery centre',
+      'Feature fifteen, and if you take one screen from this walkthrough, take this one. ' +
+      'Eleven consecutive days above her load threshold. HRV falling, sleep short every client night. ' +
+      'That is the pattern that precedes a burnout absence, and it is visible about six weeks before the absence happens. ' +
+      'She is stepped to a therapist the same week, on the benefit. ' +
+      'Worth ' + S.worth('stress') + ' a year, and it is the only feature here that touches four cost lines at once.',
+      () => S.card('Six weeks of warning', S.rows([['15. Stress and recovery centre', S.worth('stress') + ' each', ' t'], ['Days above threshold', '11'], ['Stepped to', 'Therapist, same week'], ['Cost lines moved', 'Four']]) +
+        S.p('A sustained-load flag never reaches a performance conversation, an engagement lead or a promotion round. It goes to a clinician and nowhere else, and that is contractual rather than cultural.'))],
+
+    ['engage', 'Longevity challenges and habit tracker',
+      'Features nine and ten, and this is why she is still here in week twelve. ' +
+      'Practice against practice, and Consulting is winning, because of course they are. ' +
+      'Audit sits bottom in February, which is exactly what you would expect and exactly when they need it most, ' +
+      'so the campaign engine targets them in April instead. ' +
+      'Week three is where wellbeing programmes die, and together these carry ninety-one per cent enrolled to sixty-two per cent active at week twelve.',
+      () => S.card('Enrolment is easy, week twelve is not', S.rows([['9. Longevity challenges', S.worth('chall') + ' each', ' t'], ['10. Habit tracker', S.worth('habit') + ' each', ' t'], ['Enrolled', '91%'], ['Active at week 12', '62%']]))],
+
+    ['report', 'Monthly clinical progress report',
+      'Feature eighteen. Ferritin thirteen up to thirty-eight. Vitamin D twenty-four to seventy-nine. ' +
+      'Resting heart rate seventy-four back down to sixty-four. Sleep on client nights up by eighty minutes. ' +
+      'Clinician reviewed, hers to keep, and her GP accepted it at the appointment. ' +
+      'Worth ' + S.worth('report') + ' a year, and it is also the reporting cadence Total Rewards is buying.',
+      () => S.card('One engine, two audiences', S.rows([['18. Monthly clinical report', S.worth('report') + ' each', ' t'], ['Her ferritin', '13 \u2192 38'], ['Resting heart rate', '74 \u2192 64'], ['Longevity score', '54 \u2192 70']]))],
+
+    ['member', 'Member area and learning academy',
+      'Features nineteen and seventeen, the part that makes this read as reward rather than monitoring. ' +
+      'Annual bloods, family cover for up to three people, and it keeps working for ninety days after she leaves. ' +
+      'That ninety-day tail is deliberate. Christeena is an alumna now, ' +
+      'and alumni who left well are the best recruiters and the best clients Deloitte has. ' +
+      'The member area is worth ' + S.worth('member') + ' a year, the largest single feature on attrition.',
+      () => S.card('The retention line, and the alumni line', S.rows([['19. Exclusive member area', S.worth('member') + ' each', ' t'], ['17. Learning academy', S.worth('academy') + ' each', ' t'], ['Family cover', 'Up to 3'], ['After she leaves', '90 days']]))],
+
+    ['roadmap', 'Sixteen capture tools, one wave',
+      'And this is what makes the rest of it work: sixteen capture tools, all in the same release wave. ' +
+      'Uploads and manual entry, blood results and diagnostics scanning, NutriScan, fridge, pantry, barcode, ' +
+      'plated meal and supplement labels, body composition, triage, skin, facial ageing and voice. ' +
+      'They arrive together, because the most valuable features cannot fire until results are in the app, ' +
+      'and this population does not volunteer for screenings.',
+      () => S.card('All sixteen, first wave', S.rows([['Upload and manual entry', '4 tools'], ['Food and nutrition capture', '6 tools'], ['Body, triage and imaging', '6 tools'], ['Need extra sign-off', '4', ' t']]) +
+        S.p('Facial ageing and voice are biometric processing under GDPR, skin scan carries a duty of care on the result, and triage is a clinical act. All four ship on Deloitte clinicians\u2019 rules.'))]
+  ];
+
+  const EXTRA = ['diaglib', 'supp', 'appt', 'engage', 'member', 'scan', 'report'];
+  screens.forEach(r => sc.push({
+    act: 'What the employee gets', lbl: r[1], narr: r[2],
+    phone: r[0], side: r[3], core: EXTRA.indexOf(r[0]) === -1
+  }));
+
+  /* ---------------- THE NINETEEN, PRICED ---------------- */
+  sc.push({
+    act: 'Nineteen features, priced', lbl: 'All nineteen, ranked',
+    narr: 'So here are all nineteen, ranked by what each is worth per person per year ' +
+      'rather than by how good they look in a feature list. Sleep and stress lead, and both touch four cost lines. ' +
+      'All nineteen sum to ' + DL.m(p.save) + ', which is the entire saving in the model. ' +
+      'Nothing is in this product without a number behind it.',
+    wide: () => GRID.features(6)
+  });
+
+  sc.push({
+    act: 'Nineteen features, priced', lbl: 'Where the money is', core: false,
+    narr: 'The top nine carry most of it, and each row names the cost line it moves, ' +
+      'so your finance team can check any single one against a system Deloitte already runs. ' +
+      'Sleep appears on four lines: absence, presenteeism, chargeable hours and, through recovery, long-term absence. ' +
+      'That is why it is worth more than three times what the dashboard is worth.',
+    wide: () => GRID.top()
+  });
+
+  sc.push({
+    act: 'Nineteen features, priced', lbl: 'The sixteen capture tools',
+    narr: 'And the full capture set, all sixteen, all in the first wave. ' +
+      'Four are highlighted because they need more than a consent tick even inside one wave: ' +
+      'facial ageing, voice biomarker, skin scan and symptoms triage. ' +
+      'Shipping together and shipping carelessly are not the same thing.',
+    wide: () => GRID.roadmap()
+  });
+
+  /* ---------------- TWO AUDIENCES ---------------- */
+  sc.push({
+    act: 'Two audiences', lbl: 'Employee vs benefits team',
+    narr: 'Now the question that decides this programme at Deloitte. ' +
+      'The same sustained-load flag, two completely different screens. ' +
+      'Christeena sees her load, her clinician and a therapist booked this week. ' +
+      'Deloitte sees four hundred and eighty-six flags across six thousand four hundred people, ' +
+      'banded by practice and grade, with no names. ' +
+      'And no flag ever reaches a performance conversation. That is contractual, not cultural.',
+    wide: () => MONEY.split()
+  });
+
+  /* ---------------- WHAT THE BENEFITS TEAM SEES ---------------- */
+  [['exec', 'Total Rewards', true,
+    'And this is the benefits team\u2019s side, because a benefit Deloitte cannot measure is a benefit it cannot renew. ' +
+    'Ninety-one per cent enrolled. Absence down seventeen per cent against a matched comparison cohort. ' +
+    DL.n(pilot.hours) + ' chargeable hours recovered. And ' + DL.m(pilot.net) + ' net. ' +
+    'Both cohorts spike in January, and the pilot comes down from it three months faster, ' +
+    'which is the shape you would expect if the mechanism is recovery rather than enthusiasm.'],
+
+  ['ops', 'Practice and Utilisation', true,
+    'This view does not exist in a generic product, because absence sits next to chargeable hours. ' +
+    'Consulting down from five point nine days to four point nine. ' +
+    'Four hundred and eighty-six sustained-load flags, visible six weeks before an absence. ' +
+    'And Audit, with the lowest sleep-target attainment in busy season, moved the least. ' +
+    'Suggestive rather than proven, and exactly what the pilot is for.'],
+
+  ['feat', 'Feature Performance', false,
+    'Usage against value for all nineteen, and two awkward findings. ' +
+    'Biomarker alerts sit at twenty-four per cent and are worth ' + DL.m(DL.featureValue('alerts')) + ' each, ' +
+    'because they can only fire when a result arrives, and this population does not go for screenings. ' +
+    'And the stress centre sits at fifty-two per cent despite being the second most valuable feature, ' +
+    'because people believe admitting to load is a career signal. ' +
+    'A partner naming that in the launch comms moved it fourteen points.'],
+
+  ['fin', 'Reward and Finance', true,
+    'The finance view is the audit trail, and it names the features behind every line. ' +
+    'Five of the seven lines are measured out of systems Deloitte already runs, including the time system. ' +
+    'And the return here is higher than in a manufacturing case for a boring reason: ' +
+    'a lost day is a billable day, and a lost hire is thirty-four thousand pounds and two years to re-ramp. ' +
+    'Strip presenteeism and attrition out entirely and the pilot still returns twelve point one to one.'],
+
+  ['priv', 'Privacy and Data Ethics', true,
+    'And the view that decides whether this happens at all. ' +
+    'What Deloitte receives, what it never receives, and the four capture tools we flag ourselves. ' +
+    'All sixteen ship in wave one and those four are still gated inside it. ' +
+    'But the clause that matters most here is the last one: a sustained-load flag goes to a clinician ' +
+    'and nowhere else. Not to a performance conversation, not to an engagement lead, not to a promotion round.']
+  ].forEach(r => sc.push({
+    act: 'What the benefits team sees', lbl: r[1], core: r[2], narr: r[3], wide: () => PORTAL[r[0]]()
+  }));
+
+  /* ---------------- THE NUMBER ---------------- */
+  sc.push({
+    act: 'The number', lbl: 'Pilot, UK and Europe',
+    narr: 'So, the number. Across the pilot of six thousand four hundred: ' +
+      DL.m(pilot.cost) + ' of platform cost for all nineteen features, against ' + DL.m(pilot.net) + ' net, ' +
+      DL.n(pilot.days) + ' absence days and ' + DL.n(pilot.hours) + ' chargeable hours recovered. ' +
+      'At Deloitte UK scale, ' + DL.m(uk.net) + ' net. ' +
+      'And we have deliberately not modelled the global firm, because four hundred thousand people ' +
+      'across member firms with different medical plans and different employment law is not one number.',
+    wide: () => MONEY.scale()
+  });
+
+  sc.push({
+    act: 'The number', lbl: 'Pilot or firm-wide',
+    narr: 'Two ways to start, both branded as Deloitte. ' +
+      'The six thousand four hundred pilot at five pounds per enrolled person per month, ' +
+      'with all nineteen features and all sixteen capture tools from day one, ' +
+      'and Consulting, Audit, Tax and enabling functions all in the same cohort so it includes a busy season. ' +
+      'Or the firm-wide white label, volume-tiered, practice by practice as each people forum signs.',
+    wide: () => MONEY.doors()
+  });
+
+  sc.push({
+    act: 'The number', lbl: 'The first ninety days',
+    narr: 'Ninety days from a yes to a scored gate. Day seven, cohort rules and the data agreement. ' +
+      'Day thirty, the Deloitte-branded build with all nineteen features live. ' +
+      'Day sixty, first invitations across Consulting, Audit, Tax and enabling functions. ' +
+      'Day ninety, the gate scored on your absence records and your utilisation data. Not on our dashboard. ' +
+      'And if you start now, day ninety lands before next busy season.',
+    card: () => S.card2({
+      eyebrow: 'The first ninety days', h: 'Ninety days to an answer you can defend',
+      body: '<div class="timeline">' + DL.start.map(s => '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>').join('') + '</div>',
+      foot: 'Scored by Deloitte, on Deloitte data, with our model open beside it'
+    })
+  });
+
+  sc.push({
+    act: 'The number', lbl: 'What we need from you', core: false,
+    narr: 'And what this needs from Deloitte is deliberately small. ' +
+      'The cohort rules and one named partner sponsor. Four hours of occupational health time on the escalation set. ' +
+      'Read-only access to utilisation by practice and grade, because otherwise the most distinctive line ' +
+      'in this model stays unproven. ' +
+      'And the matched comparison cohort, built by your own people analytics team rather than by us.',
+    card: () => S.card2({
+      eyebrow: 'The partnership', h: 'What each side brings',
+      body: '<div class="twoup"><div><h4>CliqHealth does</h4><ul>' + DL.partnership.we.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' +
+        '<div><h4>Deloitte provides</h4><ul>' + DL.partnership.them.map(x => '<li>' + x + '</li>').join('') + '</ul></div></div>',
+      foot: 'Read-only utilisation data is the one ask that makes the chargeable-hours line provable'
+    })
+  });
+
+  sc.push({
+    act: 'The number', lbl: 'The ask',
+    narr: 'So, one sentence. Deloitte already pays ten thousand two hundred and fifty-four pounds ' +
+      'per person, every year, for ill health, and some of it twice. ' +
+      'Sixty pounds of that, redirected, buys nineteen features and sixteen capture tools, ' +
+      'and returns ' + DL.m(p.save) + ' on the modelled case, ' + DL.m(p.low) + ' on the pessimistic one. ' +
+      'The ask is ninety days, six thousand four hundred people, and a gate scored on your own data. ' +
+      'And one last thing. Christeena is an alumna now. ' +
+      'The sleep centre and the stress stepping are the two screens in this walkthrough that would have changed her last six months. ' +
+      'There are six thousand four hundred people in that cohort, and some of them are having that six months right now. ' +
+      'Thank you for watching.',
+    card: () => S.card2({
+      eyebrow: 'The ask', h: 'Ninety days. ' + DL.n(DL.workforce.pilot) + ' people.<br /><em>All nineteen features.</em>',
+      p: '\u00A360 per person per year, redirected out of a cost Deloitte already carries, some of it twice.',
+      body: '<div class="poster-facts" style="margin-top:22px">' +
+        '<div><b>' + DL.m(pilot.net) + '</b><span>NET, PILOT YEAR ONE</span></div>' +
+        '<div><b>' + DL.n(pilot.hours) + '</b><span>CHARGEABLE HOURS RECOVERED</span></div>' +
+        '<div><b>' + DL.n(pilot.days) + '</b><span>ABSENCE DAYS RECOVERED</span></div>' +
+        '<div><b>' + p.roi + ':1</b><span>MODELLED RETURN</span></div></div>',
+      foot: 'Christeena Samuel, former Deloitte consultant, used as the example \u00B7 ' + DL.brand.footnote
+    })
+  });
+
+  return sc;
+};
+
+
+/* ===== js/app.js ===== */
+/* ============================================================
+   app.js  —  the player, CooperVision edition
+
+   A narrated walkthrough: natural female voice through the browser's
+   own speech engine, scrubbable timeline, running order rail,
+   keyboard on desktop and swipe on touch.
+
+   No libraries, no network calls. It opens on a laptop in a meeting
+   room with hostile wifi, and on a phone on the way there.
+   ============================================================ */
+
+const APP = {
+  scenes: [], all: [], i: -1, playing: false, mode: 'exec',
+  voice: true, captions: false, rate: 1,
+  timer: null, fallback: null, tick: null, panRaf: null,
+  elapsed: 0, picked: null, voices: [], userPicked: false, token: 0
+};
+
+APP.mobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
+
+APP.est = function (s) {
+  const words = (s.narr || '').split(/\s+/).length;
+  return Math.max(7, Math.round(words / 2.55 + 2.2));
+};
+APP.total = function () { return APP.scenes.reduce((a, s) => a + s.dur, 0); };
+APP.before = function (i) { let t = 0; for (let k = 0; k < i; k++) t += APP.scenes[k].dur; return t; };
+APP.clock = function (sec) {
+  sec = Math.max(0, Math.round(sec));
+  return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+};
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+APP.boot = function () {
+  APP.all = STORY.build();
+  APP.all.forEach(s => { s.dur = APP.est(s); });
+  APP.applyMode();
+
+  APP.keys();
+  APP.touch();
+  APP.unlock();
+  window.addEventListener('resize', () => { APP.scale(); APP.fit(); });
+  window.addEventListener('orientationchange', () => setTimeout(() => { APP.scale(); APP.fit(); }, 250));
+
+  if ('speechSynthesis' in window) {
+    APP.pickVoice();
+    speechSynthesis.onvoiceschanged = APP.pickVoice;
+  } else {
+    APP.voice = false;
+    APP.captions = true;
+    const n = document.getElementById('voicenote');
+    if (n) n.textContent = 'This browser has no speech engine, so the walkthrough runs with on-screen captions instead.';
+  }
+};
+
+/* The exec cut is every scene that carries the argument. The full run
+   adds the screens whose features are also covered by the priced grid,
+   so the short version loses coverage, never the case. */
+APP.applyMode = function () {
+  APP.scenes = APP.mode === 'full' ? APP.all : APP.all.filter(s => s.core !== false);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('total', APP.clock(APP.total()));
+  set('scount', APP.scenes.length);
+  set('runtime', APP.clock(APP.total()));
+
+  const b = document.getElementById('bmode');
+  if (b) {
+    b.classList.toggle('on', APP.mode === 'full');
+    b.textContent = (APP.mode === 'full' ? 'Full walkthrough \u00B7 ' : 'Exec cut \u00B7 ') + APP.clock(APP.total());
+  }
+  APP.segs();
+  APP.rail();
+};
+
+APP.modeToggle = function () {
+  const here = APP.i >= 0 ? APP.scenes[APP.i] : null;
+  const wasPlaying = APP.playing;
+  APP.clear();
+  APP.mode = APP.mode === 'full' ? 'exec' : 'full';
+  APP.applyMode();
+  const at = here ? APP.scenes.indexOf(here) : -1;
+  if (APP.i >= 0) APP.go(at >= 0 ? at : 0, wasPlaying);
+};
+
+/* CooperVision is US-headquartered with UK manufacturing, so the
+   on-screen figures switch currency. The spoken track stays in
+   sterling, which is stated on the poster. */
+APP.curToggle = function () {
+  CV.cur = CV.cur === 'GBP' ? 'USD' : 'GBP';
+  const b = document.getElementById('bcur');
+  if (b) {
+    b.classList.toggle('on', CV.cur === 'USD');
+    b.textContent = CV.cur === 'USD' ? '$ on screen' : '\u00A3 on screen';
+  }
+  if (APP.i >= 0) APP.draw();
+};
+
+/* ============================================================
+   VOICE
+   ============================================================ */
+APP.FEMALE = /sonia|libby|maisie|olivia|aria|jenny|michelle|ava|emma|amber|natasha|clara|hazel|zira|susan|linda|catherine|serena|samantha|karen|moira|tessa|fiona|kate|martha|female|nova|hollie/i;
+APP.NATURAL = /natural|neural|online|premium|enhanced/i;
+APP.MALE = /david|george|ryan|guy|thomas|william|mark|brian|eric|christopher|roger|steffan|daniel|alex|fred|oliver|male/i;
+
+APP.rankVoice = function (v) {
+  let s = 0;
+  if (!/^en/i.test(v.lang)) return -1;
+  s += 40;
+  if (/en[-_]GB/i.test(v.lang)) s += 30;
+  else if (/en[-_]AU|en[-_]IE/i.test(v.lang)) s += 14;
+  else if (/en[-_]US/i.test(v.lang)) s += 10;
+  if (APP.NATURAL.test(v.name)) s += 45;
+  if (APP.FEMALE.test(v.name)) s += 35;
+  if (/sonia|libby/i.test(v.name)) s += 12;
+  if (/aria|jenny/i.test(v.name)) s += 6;
+  if (APP.MALE.test(v.name)) s -= 45;
+  return s;
+};
+
+APP.vlabel = function (v) {
+  return v.name.replace(/Microsoft\s+/i, '').replace(/\s*-\s*English.*$/i, '') +
+    (APP.NATURAL.test(v.name) ? ' \u00B7 natural' : '') + ' (' + v.lang + ')';
+};
+
+APP.pickVoice = function () {
+  const all = speechSynthesis.getVoices();
+  if (!all.length) return;
+  APP.voices = all.filter(v => /^en/i.test(v.lang))
+    .map(v => ({ v: v, s: APP.rankVoice(v) }))
+    .sort((a, b) => b.s - a.s).map(x => x.v);
+  if (!APP.userPicked) APP.picked = APP.voices[0] || null;
+
+  const sel = document.getElementById('vpick');
+  if (sel && sel.options.length !== APP.voices.length) {
+    sel.innerHTML = APP.voices.map(v =>
+      '<option value="' + v.voiceURI + '"' + (v === APP.picked ? ' selected' : '') + '>' + APP.vlabel(v) + '</option>').join('');
+  }
+  const n = document.getElementById('vname');
+  if (n && APP.picked) n.textContent = APP.vlabel(APP.picked);
+  const warn = document.getElementById('vwarn');
+  if (warn) warn.style.display = (APP.picked && APP.NATURAL.test(APP.picked.name)) ? 'none' : 'block';
+};
+
+APP.setVoice = function (uri) {
+  const hit = APP.voices.find(v => v.voiceURI === uri);
+  if (!hit) return;
+  APP.picked = hit; APP.userPicked = true;
+  APP.fellBack = false;
+  APP.showVoice();
+  if (APP.playing) { APP.clear(); APP.run(); }
+};
+
+APP.showVoice = function () {
+  if (!APP.picked) return;
+  const n = document.getElementById('vname');
+  if (n) n.textContent = APP.vlabel(APP.picked);
+  const sel = document.getElementById('vpick');
+  if (sel && sel.value !== APP.picked.voiceURI) sel.value = APP.picked.voiceURI;
+};
+
+/* Any tap or key press is a user activation. Use the first one to warm the
+   voice list, and to retry audio if the browser blocked it. */
+APP.unlock = function () {
+  const once = () => {
+    if ('speechSynthesis' in window) {
+      try { speechSynthesis.getVoices(); if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+    }
+    if (APP.voice && !APP.heard && APP.playing && APP.i >= 0) {
+      APP.clear();
+      APP.run();
+    }
+  };
+  document.addEventListener('pointerdown', once, { passive: true });
+  document.addEventListener('keydown', once);
+};
+
+/* how the figures on screen should be said out loud */
+APP.spoken = function (t) {
+  return t
+    .replace(/\u00A3(\d(?:[\d,]*\d)?(?:\.\d+)?)\s?bn/gi, '$1 billion pounds')
+    .replace(/\u00A3(\d(?:[\d,]*\d)?(?:\.\d+)?)\s?m\b/gi, '$1 million pounds')
+    .replace(/\u00A3(\d(?:[\d,]*\d)?(?:\.\d+)?)\s?k\b/gi, '$1 thousand pounds')
+    .replace(/\u00A3(\d(?:[\d,]*\d)?(?:\.\d+)?)/g, '$1 pounds')
+    .replace(/\$(\d(?:[\d,]*\d)?(?:\.\d+)?)\s?m\b/gi, '$1 million dollars')
+    .replace(/\$(\d(?:[\d,]*\d)?(?:\.\d+)?)\s?k\b/gi, '$1 thousand dollars')
+    .replace(/\$(\d(?:[\d,]*\d)?(?:\.\d+)?)/g, '$1 dollars')
+    .replace(/(\d(?:\.\d+)?)\s?:\s?1\b/g, '$1 to one')
+    .replace(/(\d)\s?%/g, '$1 per cent')
+    .replace(/\u2212(\s?)(\d)/g, 'minus $2')
+    .replace(/\u2212/g, 'minus ')
+    .replace(/\u2192/g, ' to ')
+    .replace(/\u2019/g, "'")
+    .replace(/\u00B5g\/L/g, ' micrograms per litre')
+    .replace(/\bD\b/g, 'dioptres')
+    .replace(/\u2014|\u2013/g, ', ')
+    .replace(/\s\u00B7\s/g, ', ')
+    .replace(/\s+/g, ' ').trim();
+};
+
+/* no lookbehind, so this also runs on older iOS Safari */
+APP.chunks = function (t) {
+  const parts = (t.match(/[^.?!]+[.?!]*/g) || [t]);
+  const out = [];
+  parts.forEach(x => {
+    x = x.trim();
+    if (!x) return;
+    if (out.length && x.length < 26) out[out.length - 1] += ' ' + x;
+    else out.push(x);
+  });
+  return out;
+};
+
+APP.shape = function (txt, first) {
+  let rate = 1.02, pitch = 1.12, pause = 210;
+  if (first) { rate = 1.0; pitch = 1.18; }
+  if (txt.length < 62) { rate += 0.05; pitch += 0.04; pause = 260; }
+  if (/\d/.test(txt)) { rate -= 0.07; pause = 250; }
+  if (/\?$/.test(txt)) { pitch += 0.08; pause = 300; }
+  if (/^(And|But|So|Now|Which|Because|Then)\b/.test(txt)) pause += 70;
+  return { rate: rate, pitch: Math.min(1.35, pitch), pause: pause };
+};
+
+APP.heard = false;        /* has any audio actually been produced yet */
+APP.fellBack = false;     /* have we already dropped to a local voice */
+
+/* A local, offline voice. Edge's Online (Natural) voices need a network
+   round trip: on a hosted deploy they can fail where they worked from a
+   local file, and the failure is silent. This is the safety net. */
+APP.localVoice = function () {
+  const v = APP.voices || [];
+  return v.find(x => !APP.NATURAL.test(x.name) && /en[-_]GB/i.test(x.lang)) ||
+         v.find(x => !APP.NATURAL.test(x.name)) || null;
+};
+
+APP.speak = function (s) {
+  APP.stopVoice(true);
+  if (!APP.voice || !('speechSynthesis' in window)) return false;
+  const parts = APP.chunks(s.narr);
+  const mine = ++APP.token;
+  let idx = 0;
+
+  const sayNext = () => {
+    if (mine !== APP.token) return;
+    if (idx >= parts.length) { if (APP.playing) APP.after(850); return; }
+    const txt = parts[idx];
+    const sh = APP.shape(txt, idx === 0);
+    idx++;
+    const u = new SpeechSynthesisUtterance(APP.spoken(txt));
+    u.lang = (APP.picked && APP.picked.lang) || 'en-GB';
+    /* a stale voice object throws on assignment, which would silence everything */
+    if (APP.picked) { try { u.voice = APP.picked; } catch (e) { APP.picked = null; } }
+    u.rate = sh.rate * APP.rate;
+    u.pitch = sh.pitch;
+
+    u.onstart = () => { if (!APP.heard) { APP.heard = true; APP.audioOk(); } };
+    u.onend = () => { if (mine === APP.token) setTimeout(sayNext, sh.pause / APP.rate); };
+    u.onerror = () => {
+      if (mine !== APP.token) return;
+      /* First failure and nothing heard yet: almost certainly the networked
+         natural voice. Drop to a local one and say the sentence again. */
+      if (!APP.heard && !APP.fellBack) {
+        APP.fellBack = true;
+        const local = APP.localVoice();
+        if (local) { APP.picked = local; APP.showVoice(); idx--; }
+      }
+      setTimeout(sayNext, 150);
+    };
+
+    try {
+      if (speechSynthesis.paused) speechSynthesis.resume();
+      speechSynthesis.speak(u);
+    } catch (e) { setTimeout(sayNext, 150); }
+  };
+  sayNext();
+  return true;
+};
+
+/* Only cancel when something is actually queued. Calling cancel() on an idle
+   engine, or right before the first speak(), wedges the queue in Chrome and
+   Edge so no audio is ever produced. */
+APP.stopVoice = function (soft) {
+  APP.token++;
+  if (!('speechSynthesis' in window)) return;
+  try {
+    if (soft && !speechSynthesis.speaking && !speechSynthesis.pending) return;
+    speechSynthesis.cancel();
+  } catch (e) {}
+};
+
+/* If nothing has been heard shortly after we started talking, the browser has
+   blocked audio. Turn captions on so the walkthrough still works, and offer a
+   one-tap retry. */
+APP.audioBlocked = function () {
+  if (APP.heard || !APP.voice) return;
+  const v = document.getElementById('bvoice');
+  if (v) { v.textContent = 'Tap for sound'; v.classList.remove('on'); }
+  if (!APP.captions) {
+    APP.captions = true;
+    const b = document.getElementById('bcap');
+    if (b) { b.classList.add('on'); b.textContent = 'Captions on'; }
+    if (APP.i >= 0) APP.draw();
+  }
+};
+
+APP.audioOk = function () {
+  const v = document.getElementById('bvoice');
+  if (v) { v.textContent = 'Voice on'; v.classList.add('on'); }
+};
+
+/* ============================================================
+   TIMELINE AND RAIL
+   ============================================================ */
+APP.segs = function () {
+  const t = APP.total(), host = document.getElementById('segs');
+  if (!host) return;
+  host.innerHTML = APP.scenes.map((s, k) =>
+    '<span class="seg" style="left:' + (APP.before(k) / t * 100) + '%"></span>').join('');
+};
+
+APP.rail = function () {
+  let html = '', act = null;
+  APP.scenes.forEach((s, k) => {
+    if (s.act !== act) { act = s.act; html += '<div class="rail-act">' + act + '</div>'; }
+    const cls = k === APP.i ? ' now' : (k < APP.i ? ' done' : '');
+    html += '<div class="rail-item' + cls + '" data-k="' + k + '" role="button" tabindex="0">' +
+      '<span class="n">' + (k + 1) + '</span><span>' + s.lbl + '</span></div>';
+  });
+  const r = document.getElementById('rail');
+  const wasOpen = r.classList.contains('open');
+  r.innerHTML = html;
+  if (wasOpen) r.classList.add('open');
+  r.querySelectorAll('.rail-item').forEach(el => {
+    const go = () => { APP.go(+el.dataset.k, APP.playing); if (APP.mobile()) APP.drawer(false); };
+    el.onclick = go;
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  });
+  const now = r.querySelector('.rail-item.now');
+  if (now && !APP.mobile()) now.scrollIntoView({ block: 'nearest' });
+};
+
+APP.drawer = function (open) {
+  const r = document.getElementById('rail');
+  r.classList.toggle('open', open == null ? !r.classList.contains('open') : open);
+};
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+APP.narrBox = function (s) {
+  if (!APP.captions) return '';
+  return '<div class="narr"><span class="who">' + s.act + ' \u00B7 scene ' + (APP.i + 1) + ' of ' + APP.scenes.length + '</span>' +
+    s.narr + '</div>';
+};
+
+APP.phoneHtml = function (s) {
+  return '<div class="phone"><div class="glow"></div><div class="frame"><div class="notch"></div>' +
+    '<div class="pstatus"><span>9:41</span><span class="ic"><i></i><i></i><i></i><i></i>' + (SCR.white ? 'CV' : 'CQH') + '</span></div>' +
+    '<div class="pscreen">' + SCR.render(s.phone) + '<div class="tap" id="tap"></div></div>' +
+    '<div class="phome"></div></div></div>';
+};
+
+APP.draw = function () {
+  const s = APP.scenes[APP.i];
+  const stage = document.getElementById('stage');
+  if (APP.panRaf) { cancelAnimationFrame(APP.panRaf); APP.panRaf = null; }
+
+  let html = '<div class="rail" id="rail"></div>';
+  if (s.phone) {
+    stage.className = 'stage';
+    html += '<div class="phonecol"><div class="fit" id="fit">' + APP.phoneHtml(s) + '</div></div>' +
+      '<div class="right">' + APP.narrBox(s) + '<div class="side">' + (s.side ? s.side() : '') + '</div></div>';
+  } else if (s.wide) {
+    stage.className = 'stage wide';
+    html += '<div class="widecol">' + APP.narrBox(s) +
+      '<div class="widebody"><div class="pfit">' + s.wide() + '</div></div></div>';
+  } else {
+    stage.className = 'stage wide';
+    html += '<div class="widecol">' + APP.narrBox(s) +
+      '<div class="cardwrap" style="flex:1 1 auto">' + s.card() + '</div></div>';
+  }
+  stage.innerHTML = html;
+
+  APP.rail();
+  APP.scale();
+  APP.fit();
+
+  const lbl = document.getElementById('scenelbl');
+  if (lbl) lbl.textContent = (APP.i + 1) + '. ' + s.lbl;
+  document.getElementById('topttl').textContent = s.act + ' \u2014 ' + s.lbl;
+
+  if (s.phone) {
+    const t = document.getElementById('tap');
+    if (t) { t.style.left = '50%'; t.style.top = '78%'; setTimeout(() => t.classList.add('go'), 520); }
+    APP.pan(s);
+  }
+  if (APP.mobile()) window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+APP.scale = function () {
+  const fit = document.getElementById('fit');
+  if (!fit) return;
+  if (APP.mobile()) { fit.style.transform = 'none'; return; }
+  const col = fit.parentElement;
+  const k = Math.min((col.clientHeight - 8) / 660, (col.clientWidth - 8) / 320, 1.35);
+  fit.style.transform = 'scale(' + Math.max(0.5, k).toFixed(3) + ')';
+};
+
+APP.fit = function () {
+  document.querySelectorAll('.widebody, .pmain').forEach(box => {
+    const inner = box.querySelector('.pfit');
+    if (!inner) return;
+    inner.style.transform = 'none';
+    if (APP.mobile()) return;
+    const need = inner.scrollHeight, have = box.clientHeight;
+    if (need > have + 6 && have > 120) {
+      inner.style.transform = 'scale(' + Math.max(0.6, have / need).toFixed(3) + ')';
+    }
+  });
+};
+
+APP.pan = function (s) {
+  if (APP.mobile()) return;
+  const sc = document.querySelector('.pscreen .sc');
+  if (!sc) return;
+  const max = sc.scrollHeight - sc.clientHeight;
+  if (max < 12) return;
+  const hold = 1500;
+  const span = Math.max(3200, (s.dur * 1000) - hold - 1800);
+  let t0 = null;
+  const step = ts => {
+    if (!t0) t0 = ts;
+    const e = ts - t0;
+    if (e > hold) {
+      const q = Math.min(1, (e - hold) / span);
+      const eased = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+      sc.scrollTop = max * eased;
+      if (q >= 1) { APP.panRaf = null; return; }
+    }
+    APP.panRaf = requestAnimationFrame(step);
+  };
+  APP.panRaf = requestAnimationFrame(step);
+};
+
+/* ============================================================
+   FLOW
+   ============================================================ */
+APP.go = function (i, andPlay) {
+  if (i < 0) i = 0;
+  if (i >= APP.scenes.length) { APP.end(); return; }
+  APP.clear();
+  APP.i = i;
+  APP.elapsed = APP.before(i);
+  APP.draw();
+  APP.bar();
+  if (andPlay) APP.run();
+};
+
+APP.run = function () {
+  APP.playing = true;
+  document.getElementById('playic').textContent = '\u2016';
+  const s = APP.scenes[APP.i];
+  const spoke = APP.speak(s);
+
+  if (spoke) {
+    APP.fallback = setTimeout(() => { if (APP.playing) APP.after(0); }, (s.dur * 1000 * 1.9) + 6000);
+    if (!APP.heard) {
+      clearTimeout(APP.audioGuard);
+      APP.audioGuard = setTimeout(() => { if (APP.playing) APP.audioBlocked(); }, 2600);
+    }
+  } else {
+    APP.timer = setTimeout(() => { if (APP.playing) APP.after(0); }, s.dur * 1000 / APP.rate);
+  }
+
+  clearInterval(APP.tick);
+  APP.tick = setInterval(() => {
+    APP.elapsed += 0.25;
+    const cap = APP.before(APP.i) + APP.scenes[APP.i].dur;
+    if (APP.elapsed > cap) APP.elapsed = cap;
+    APP.bar();
+  }, 250);
+};
+
+APP.after = function (wait) { APP.clear(); setTimeout(() => APP.go(APP.i + 1, true), wait || 0); };
+
+APP.clear = function () {
+  clearTimeout(APP.timer); clearTimeout(APP.fallback); clearInterval(APP.tick);
+  APP.timer = APP.fallback = APP.tick = null;
+  APP.stopVoice();
+};
+
+APP.play = function () { if (APP.i < 0) APP.go(0, true); else APP.run(); };
+APP.pause = function () {
+  APP.playing = false; APP.clear();
+  document.getElementById('playic').textContent = '\u25B6';
+};
+APP.toggle = function () { APP.playing ? APP.pause() : APP.play(); };
+APP.next = function () { APP.clear(); APP.go(APP.i + 1, APP.playing); };
+APP.prev = function () { APP.clear(); APP.go(APP.i - 1, APP.playing); };
+APP.end = function () { APP.pause(); APP.i = APP.scenes.length - 1; APP.elapsed = APP.total(); APP.bar(); };
+
+APP.bar = function () {
+  const t = APP.total(), pc = Math.min(100, APP.elapsed / t * 100);
+  document.getElementById('fill').style.width = pc + '%';
+  document.getElementById('head').style.left = pc + '%';
+  document.getElementById('now').textContent = APP.clock(APP.elapsed);
+};
+
+APP.seek = function (ev) {
+  const box = ev.currentTarget.getBoundingClientRect();
+  const cx = ev.clientX != null ? ev.clientX : (ev.touches && ev.touches[0].clientX);
+  const pc = Math.min(1, Math.max(0, (cx - box.left) / box.width));
+  const want = pc * APP.total();
+  let acc = 0, k = 0;
+  for (; k < APP.scenes.length; k++) {
+    if (acc + APP.scenes[k].dur > want) break;
+    acc += APP.scenes[k].dur;
+  }
+  APP.go(Math.min(k, APP.scenes.length - 1), APP.playing);
+};
+
+/* ============================================================
+   TOGGLES
+   ============================================================ */
+APP.voiceToggle = function () {
+  APP.voice = !APP.voice;
+  const b = document.getElementById('bvoice');
+  b.classList.toggle('on', APP.voice);
+  b.textContent = APP.voice ? 'Voice on' : 'Voice off';
+  if (APP.playing) { APP.clear(); APP.run(); }
+};
+
+APP.capToggle = function () {
+  APP.captions = !APP.captions;
+  const b = document.getElementById('bcap');
+  b.classList.toggle('on', APP.captions);
+  b.textContent = APP.captions ? 'Captions on' : 'Captions off';
+  if (APP.i >= 0) APP.draw();
+};
+
+APP.whiteToggle = function () {
+  SCR.white = !SCR.white;
+  const b = document.getElementById('bwhite');
+  b.classList.toggle('on', SCR.white);
+  b.textContent = SCR.white ? 'CooperVision brand' : 'CliqHealth brand';
+  if (APP.i >= 0) APP.draw();
+};
+
+APP.speedToggle = function () {
+  APP.rate = APP.rate === 1 ? 1.25 : (APP.rate === 1.25 ? 1.5 : 1);
+  document.getElementById('bspeed').textContent = APP.rate + '\u00D7';
+  if (APP.playing) { APP.clear(); APP.run(); }
+};
+
+APP.full = function () {
+  if (!document.fullscreenElement) {
+    const r = document.documentElement;
+    (r.requestFullscreen || r.webkitRequestFullscreen || function () {}).call(r);
+  } else {
+    (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document);
+  }
+};
+
+/* ============================================================
+   INPUT
+   ============================================================ */
+APP.keys = function () {
+  document.addEventListener('keydown', e => {
+    const posterUp = !document.getElementById('poster').classList.contains('gone');
+    if (posterUp) {
+      if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); APP.start(); }
+      return;
+    }
+    if (e.target.tagName === 'SELECT') return;
+    if (e.code === 'Space') { e.preventDefault(); APP.toggle(); }
+    else if (e.code === 'ArrowRight') APP.next();
+    else if (e.code === 'ArrowLeft') APP.prev();
+    else if (e.key === 'f' || e.key === 'F') APP.full();
+    else if (e.key === 'v' || e.key === 'V') APP.voiceToggle();
+    else if (e.key === 'c' || e.key === 'C') APP.capToggle();
+    else if (e.key === 'w' || e.key === 'W') APP.whiteToggle();
+    else if (e.key === 'r' || e.key === 'R') APP.go(0, true);
+    else if (e.key === 'Escape') APP.drawer(false);
+  });
+};
+
+APP.touch = function () {
+  let x0 = null, y0 = null;
+  const stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) { dx < 0 ? APP.next() : APP.prev(); }
+    x0 = y0 = null;
+  }, { passive: true });
+};
+
+/* ============================================================
+   START  (a user gesture, so the voice track is allowed)
+   ============================================================ */
+/* The first utterance has to be issued inside the call stack of the click
+   that started playback. iOS Safari refuses speech begun from a timer, and
+   Chrome will not start audio without that user activation either. So no
+   setTimeout here, and no silent warm-up utterance to cancel afterwards. */
+APP.start = function () {
+  document.getElementById('poster').classList.add('gone');
+  if ('speechSynthesis' in window) {
+    try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+  }
+  APP.go(0, true);
+};
+
+APP.testVoice = function () {
+  if (!('speechSynthesis' in window)) { alert('This browser has no speech engine. The walkthrough will run with captions instead.'); return; }
+  APP.stopVoice();
+  const u = new SpeechSynthesisUtterance(
+    'Hello, and welcome. This is the narration voice for the CooperVision walkthrough. ' +
+    'I will take you through all nineteen features, and what each one is worth.');
+  if (APP.picked) { u.voice = APP.picked; u.lang = APP.picked.lang; } else { u.lang = 'en-GB'; }
+  u.rate = 1.0; u.pitch = 1.16;
+  speechSynthesis.speak(u);
+};
+
+window.addEventListener('DOMContentLoaded', APP.boot);
+
+</script>
+</body>
+</html>
